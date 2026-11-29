@@ -1,4 +1,5 @@
 extension java::GeneratorCommons;
+extension java::Naming;
 extension functions::SystemProperties;
 extension functions::Class;
 extension functions::Enumeration;
@@ -81,8 +82,8 @@ private cached boolean isInstanceOfMetaclass(uml::Element element, String metacl
 	JAVA com.anaptecs.jeaf.fwk.generator.util.TypeChecks.isInstanceOf(org.eclipse.uml2.uml.Element, java.lang.String);
 
 
-// «EnumSubset» on a dependency restricts the property or parameter the dependency starts from.
-cached uml::TypedElement getEnumSubsetTypedElement(uml::Element element):
+// «EnumSubset» / «TypeRestriction» on a dependency restricts the property or parameter the dependency starts from.
+cached uml::TypedElement getRestrictedTypedElement(uml::Element element):
 	if element.isInstanceOfMetaclass("org.eclipse.uml2.uml.TypedElement")
 	then ((uml::TypedElement) element)
 	else
@@ -93,6 +94,31 @@ cached uml::TypedElement getEnumSubsetTypedElement(uml::Element element):
 
 cached boolean hasEnumerationType(uml::TypedElement element):
 	element.type.isInstanceOfMetaclass("org.eclipse.uml2.uml.Enumeration");
+
+
+cached String getRestrictedElementName(uml::TypedElement element):
+	((uml::NamedElement) element.owner).name + "." + element.name;
+
+
+cached boolean hasClassWithSubclassesAsType(uml::TypedElement element):
+	element.type.isInstanceOfMetaclass("org.eclipse.uml2.uml.Class") && element.type.getAllSubclassesForChecks().isEmpty == false;
+
+
+// Names in allowedTypes / notAllowedTypes that are neither the type nor one of its subclasses (Java notation).
+cached List[String] getUnknownRestrictedTypes(JMM::TypeRestriction restriction, uml::TypedElement element):
+	{}.addAll(restriction.allowedTypes).addAll(restriction.notAllowedTypes).select(e|{element.type}.addAll(element.type.getAllSubclassesForChecks()).fqnWithoutGenerics().contains(e) == false).toList();
+
+
+private cached List[uml::Class] getAllSubclassesForChecks(uml::Type type):
+	JAVA com.anaptecs.jeaf.fwk.generator.util.ClassUtil.getAllSubclasses(org.eclipse.uml2.uml.Type);
+
+
+// Stereotype for which multiple inheritance is checked as non-mandatory check. POJO and OpenAPIType have a mandatory
+// check.
+cached String getMultipleInheritanceStereotype(uml::Class class):
+	if class.isStereotypeApplied("POJO") || class.isStereotypeApplied("OpenAPIType")
+	then null
+	else {"ServiceObject", "DomainObject", "QueryObject", "PersistentObject"}.selectFirst(e|class.isStereotypeApplied(e));
 
 
 cached List[JMM::ValidationGroup] getValidationGroupsWithSameIdentifier(JMM::ValidationGroup group):

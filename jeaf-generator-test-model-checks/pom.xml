@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>com.anaptecs.jeaf.generator</groupId>
+		<artifactId>jeaf-generator-project</artifactId>
+		<version>2.0.1-SNAPSHOT</version>
+	</parent>
+
+	<name>JEAF Generator Test Model Checks</name>
+
+	<properties>
+		<maven.deploy.skip>true</maven.deploy.skip>
+	</properties>
+	<artifactId>jeaf-generator-test-model-checks</artifactId>
+	<packaging>jar</packaging>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>com.anaptecs.jeaf.generator</groupId>
+				<artifactId>jeaf-generator-maven-plugin</artifactId>
+				<version>${project.version}</version>
+				<executions>
+					<execution>
+						<goals>
+							<goal>Generator</goal>
+						</goals>
+						<phase>generate-sources</phase>
+					</execution>
+				</executions>
+				<configuration>
+					<!-- Small model of its own instead of the JEAF test model. -->
+					<xmiDirectory>${project.basedir}/xmi</xmiDirectory>
+					<umlModelFile>JEAF_Model_Checks.uml</umlModelFile>
+					<!-- Generated code is not compiled, as the model contains errors on purpose. -->
+					<sourceDirectory>${project.build.directory}/model-checks/java</sourceDirectory>
+					<sourceGenDirectory>${project.build.directory}/model-checks/java</sourceGenDirectory>
+					<resourceDirectory>${project.build.directory}/model-checks/resources</resourceDirectory>
+					<resourceGenDirectory>${project.build.directory}/model-checks/resources</resourceGenDirectory>
+
+					<cleanSourceGen>true</cleanSourceGen>
+					<cleanResourceGen>true</cleanResourceGen>
+
+					<packages>
+						<package>com.anaptecs.jeaf.junit.checks</package>
+					</packages>
+
+					<!-- Generation is required, as the checks only run if something is generated. -->
+					<generatePOJOs>true</generatePOJOs>
+					<generateServiceObjects>true</generateServiceObjects>
+					<generateDomainObjects>true</generateDomainObjects>
+
+					<!-- Exclusions of non-mandatory checks that are part of the test cases. -->
+					<nonMandatoryCheckExclusions>
+						<nonMandatoryCheckExclusion>
+							<modelElementName>com.anaptecs.jeaf.junit.checks.typerestriction.Zoo.excluded</modelElementName>
+							<excludedChecks>9220</excludedChecks>
+						</nonMandatoryCheckExclusion>
+						<nonMandatoryCheckExclusion>
+							<modelElementName>com.anaptecs.jeaf.junit.checks.inheritance.ExcludedServiceObjectChild</modelElementName>
+							<excludedChecks>9193</excludedChecks>
+						</nonMandatoryCheckExclusion>
+					</nonMandatoryCheckExclusions>
+
+					<!-- The model contains errors on purpose, only the checks are of interest. -->
+					<breakBuildOnGeneratorError>false</breakBuildOnGeneratorError>
+
+					<fileHeaderCompany>anaptecs GmbH, Ricarda-Huch-Str. 71, 72760 Reutlingen, Germany</fileHeaderCompany>
+					<fileHeaderAuthor>JEAF Generator</fileHeaderAuthor>
+					<fileHeaderCopyright>Copyright 2004 - 2019. All rights reserved.</fileHeaderCopyright>
+					<fileHeaderVersion>JEAF Release 1.4.x</fileHeaderVersion>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

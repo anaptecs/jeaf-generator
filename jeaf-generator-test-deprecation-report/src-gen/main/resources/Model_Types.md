@@ -116,7 +116,7 @@ ClientClass |   |  |
 ClientType |   |  |
 CodeTypeUsageTest |   |  |
 Color |   | There are so many colors. |
-Company |   |  |
+Company |   | ## Important<br>* This class can be used for ...<br><br>## Details<br>* further *details* in markdown |
 ComplexArrayServiceObject |   |  |
 ComplexBookingID |   |  |
 ComplexBookingType |   |  |
@@ -206,6 +206,7 @@ MyLimitiedColor |   |  |
 MyPOJOResponse |   |  |
 MyPojoRequest |   |  |
 MyType |  MyFormerName |  |
+NewClass |   |  |
 NotInlinedBeanParam |   |  |
 Offer |   |  |
 OptionalDataType |   |  |
@@ -343,6 +344,7 @@ Vehicle |   | Top of the hierarchy. Expected: part of the specification. |
 |----------|---------------------|------------|
 BeanParamWithDeprecations |   |  |
 JustAType |   |  |
+NewClass |   |  |
 
 <br>
 
@@ -418,7 +420,7 @@ ChildAA |   |  |
 ChildB |   | Multi<br>line<br>class<br>comment |
 ChildBB |   |  |
 CodeTypeUsageTest |   |  |
-Company |   |  |
+Company |   | ## Important<br>* This class can be used for ...<br><br>## Details<br>* further *details* in markdown |
 ComplexBookingType |   |  |
 CompositeID |   |  |
 Context |   |  |

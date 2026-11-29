@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Contains file:/ on purpose (warning 9102). -->
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:JMM="http://JMM/_11_5_1ab00d4_1164055757453_405595_1" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:uml="http://www.eclipse.org/uml2/2.0.0/UML" xsi:schemaLocation="http://JMM/_11_5_1ab00d4_1164055757453_405595_1 JMM.profile.uml#_Jo9yZum6EfGDzO32JuuAbw">
+  <uml:Model xmi:id="62f686db-5702-54b0-91ff-a627060ddda7" name="JEAF Model Checks">
+    <packagedElement xmi:type="uml:Package" xmi:id="4509c276-fafb-5c42-ab9d-a0044e9d1b87" name="com">
+      <packagedElement xmi:type="uml:Package" xmi:id="37c7c018-1479-509d-95eb-41831bff18c8" name="anaptecs">
+        <packagedElement xmi:type="uml:Package" xmi:id="e70144de-2cb5-5aae-a2f3-3cb736b8785e" name="jeaf">
+          <packagedElement xmi:type="uml:Package" xmi:id="9572c346-20b9-5ebd-9164-84a22d7dece1" name="junit">
+            <packagedElement xmi:type="uml:Package" xmi:id="383c2e14-0f87-5953-a3de-dec53b89e853" name="checks">
+              <ownedComment xmi:id="94e6af01-4fb8-51f4-8e44-92dc7280d93f" body="Test cases for model checks. The comment of each element describes the expected result." annotatedElement="383c2e14-0f87-5953-a3de-dec53b89e853"/>
+              <packagedElement xmi:type="uml:Package" xmi:id="00f4b80e-dea9-5a13-944e-a363af93ceaf" name="typerestriction">
+                <ownedComment xmi:id="d8bb8575-f554-5e43-9670-ebad7cd7ad03" body="Test cases for «TypeRestriction»." annotatedElement="00f4b80e-dea9-5a13-944e-a363af93ceaf"/>
+                <packagedElement xmi:type="uml:Class" xmi:id="16889a6c-3c44-5d36-9c1c-5bb029650281" name="Animal" isAbstract="true">
+                  <ownedComment xmi:id="18902b21-b93d-5710-b68d-8b2461790e90" body="Class with subclasses." annotatedElement="16889a6c-3c44-5d36-9c1c-5bb029650281"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="5fa56952-0916-587d-9ab7-0e1cbce3205e" name="Cat">
+                  <ownedComment xmi:id="90033a3a-6d3d-53a9-ba2b-7f38c6144aac" body="Subclass of Animal." annotatedElement="5fa56952-0916-587d-9ab7-0e1cbce3205e"/>
+                  <generalization xmi:id="f732ac19-755e-5633-9d45-6d69e2cf8c03" isSubstitutable="true" general="16889a6c-3c44-5d36-9c1c-5bb029650281"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="5767c109-9adf-51ad-97ce-1576557c884c" name="Dog">
+                  <ownedComment xmi:id="848a7485-1afd-5f08-ac07-557f663b2628" body="Subclass of Animal." annotatedElement="5767c109-9adf-51ad-97ce-1576557c884c"/>
+                  <generalization xmi:id="af945e0a-204c-5206-b862-55e37f18fa6d" isSubstitutable="true" general="16889a6c-3c44-5d36-9c1c-5bb029650281"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="4fe75794-b221-53d8-91de-5ab187e8f3f8" name="Puppy">
+                  <ownedComment xmi:id="8967447a-63d4-5443-806f-2a7835a0faf0" body="Indirect subclass of Animal." annotatedElement="4fe75794-b221-53d8-91de-5ab187e8f3f8"/>
+                  <generalization xmi:id="7d531d26-265f-5f9f-a990-e59c88fe22d3" isSubstitutable="true" general="5767c109-9adf-51ad-97ce-1576557c884c"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="3645f161-7e7a-566f-ba61-50463df04b04" name="Stone">
+                  <ownedComment xmi:id="c618b025-ede3-5152-9df4-05bbc018724e" body="Class without subclasses." annotatedElement="3645f161-7e7a-566f-ba61-50463df04b04"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="289b0aae-5484-5458-b9da-468af3a9d678" name="Zoo">
+                  <ownedComment xmi:id="68ac3715-ca91-5d56-8d10-e2c52632c079" body="Properties with «TypeRestriction»." annotatedElement="289b0aae-5484-5458-b9da-468af3a9d678"/>
+                  <ownedAttribute xmi:id="6a0b033d-4ac4-56ec-96cf-1b1a263e1757" name="allowedTypesOnly" visibility="private" type="16889a6c-3c44-5d36-9c1c-5bb029650281"><ownedComment xmi:id="e5bf73e9-276f-5602-8dca-ed443e4df01b" body="Expected: no message." annotatedElement="6a0b033d-4ac4-56ec-96cf-1b1a263e1757"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="604c39ac-62a4-5890-8d67-13b8e1f45159" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="bdceca27-797e-5b0a-8234-fbb134c76f2e" name=""/></ownedAttribute>
+                  <ownedAttribute xmi:id="8c0f681d-7189-5970-ae5d-2ab9bd95939d" name="notAllowedTypesOnly" visibility="private" type="16889a6c-3c44-5d36-9c1c-5bb029650281"><ownedComment xmi:id="e8523493-44c0-5976-81ab-1cb7b35b5dca" body="Expected: no message." annotatedElement="8c0f681d-7189-5970-ae5d-2ab9bd95939d"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="c0f07944-f102-58fe-bd33-fb4427dae617" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="e61dd6b7-049a-5ed3-a544-46c40cebac32" name=""/></ownedAttribute>
+                  <ownedAttribute xmi:id="821ca808-ecdf-50a1-868a-e74e4446acc8" name="allowSubtypesFalse" visibility="private" type="16889a6c-3c44-5d36-9c1c-5bb029650281"><ownedComment xmi:id="f8df9037-9eae-57dc-bcde-534341254be3" body="Expected: no message." annotatedElement="821ca808-ecdf-50a1-868a-e74e4446acc8"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="59a59e90-198e-522b-ada9-2272de1d3e8c" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="df70d274-e067-5079-80b8-9033f5c7d9e5" name=""/></ownedAttribute>
+                  <ownedAttribute xmi:id="2299e987-2aa0-5ecd-a269-b6817ad040af" name="bothLists" visibility="private" type="16889a6c-3c44-5d36-9c1c-5bb029650281"><ownedComment xmi:id="87592714-a977-5700-8160-f3ee64018d6d" body="Expected: 9220." annotatedElement="2299e987-2aa0-5ecd-a269-b6817ad040af"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="c6369c68-7277-5b41-8ac8-aa07ea64e54b" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="948d51c7-17d5-58a9-9bf2-f269f8d54677" name=""/></ownedAttribute>
+                  <ownedAttribute xmi:id="a27a4bf2-e513-551c-892a-e93c337c650c" name="noList" visibility="private" type="16889a6c-3c44-5d36-9c1c-5bb029650281"><ownedComment xmi:id="01e3206a-d43b-5cba-84e9-4e368d98f73e" body="Expected: 9221." annotatedElement="a27a4bf2-e513-551c-892a-e93c337c650c"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="74eb0e67-a8f7-5c09-be48-e17ed710323f" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="d849eb18-e6b4-52c8-ae08-456c509bbf60" name=""/></ownedAttribute>
+                  <ownedAttribute xmi:id="e17cbc08-90bd-557c-8849-7e567248424d" name="noSubclasses" visibility="private" type="3645f161-7e7a-566f-ba61-50463df04b04"><ownedComment xmi:id="f283a3ef-bdd0-5031-afe4-8b5aa886a5f9" body="Expected: 9222." annotatedElement="e17cbc08-90bd-557c-8849-7e567248424d"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="aecc78b8-c8b3-5e6c-91a1-b426791a9563" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="8b3f4ccb-36a9-58ae-9372-bb3328302353" name=""/></ownedAttribute>
+                  <ownedAttribute xmi:id="fdba332e-0940-5d09-87aa-9c92c071b266" name="unknownTypes" visibility="private" type="16889a6c-3c44-5d36-9c1c-5bb029650281"><ownedComment xmi:id="17dd5230-e6b8-59c6-9285-3457b089baa8" body="Expected: 9223 for com.anaptecs.jeaf.junit.checks.typerestriction.Fish and Cat (not qualified)." annotatedElement="fdba332e-0940-5d09-87aa-9c92c071b266"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="60df53d6-70d1-5c05-bd9a-48e12304828d" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="ed000183-7659-590e-9760-0d257d4ed0a0" name=""/></ownedAttribute>
+                  <ownedAttribute xmi:id="76578658-0915-5ac9-9882-a2b06308d265" name="allowSubtypesWithoutAllowedTypes" visibility="private" type="16889a6c-3c44-5d36-9c1c-5bb029650281"><ownedComment xmi:id="37fd47d3-7f55-597a-babb-748ed88e0580" body="Expected: 9224 (warning)." annotatedElement="76578658-0915-5ac9-9882-a2b06308d265"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="0f2f4eb8-6e9a-5cd4-91a6-170beddeaee4" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="1378f850-90e8-5da1-814e-23fc09970e6f" name=""/></ownedAttribute>
+                  <ownedAttribute xmi:id="87a52346-0595-5c74-9aa4-58deee5e9c04" name="excluded" visibility="private" type="16889a6c-3c44-5d36-9c1c-5bb029650281"><ownedComment xmi:id="e1149cb3-128f-570e-9e4d-09eed6bf18e3" body="Expected: no message, 9220 excluded in the pom." annotatedElement="87a52346-0595-5c74-9aa4-58deee5e9c04"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="7bd8dd4a-d5a1-5bdc-8023-48fbb6ab2204" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="d5125ec4-bdce-5274-af02-fe84425b8093" name=""/></ownedAttribute>
+                  <ownedAttribute xmi:id="d9cc580c-c9e7-5c96-9f28-071c90eef159" name="viaDependency" visibility="private" type="16889a6c-3c44-5d36-9c1c-5bb029650281" clientDependency="80c4ff3a-d4ad-5f5f-850b-5b51bde60d42"><ownedComment xmi:id="e4fe44d3-516e-519c-ac50-dcdb9891d569" body="Expected: 9220 from the «TypeRestriction» on its dependency." annotatedElement="d9cc580c-c9e7-5c96-9f28-071c90eef159"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="d496e429-cba0-5eba-a96d-0ec596e3ae57" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="54daf86c-0862-5c7d-9e90-18ccfaca7563" name=""/></ownedAttribute>
+                  <ownedOperation xmi:id="18ab1a16-cf5a-57ed-b453-358105a9ba4b" name="feed" visibility="public">
+                    <ownedComment xmi:id="16223fcc-5390-567a-8b77-9f4bb0fc93c6" body="Operation with restricted parameter." annotatedElement="18ab1a16-cf5a-57ed-b453-358105a9ba4b"/>
+                    <ownedParameter xmi:id="ae2b5447-a06a-5c88-9836-91c265a07e15" name="" visibility="public" direction="return"><type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/></ownedParameter>
+                    <ownedParameter xmi:id="b52e2ba0-23da-5b2a-a597-02b68b6dc7c4" name="pAnimal" visibility="public" type="16889a6c-3c44-5d36-9c1c-5bb029650281"><ownedComment xmi:id="d3b95058-6c52-5216-9cd4-4d8b9e1535d9" body="Expected: 9221." annotatedElement="b52e2ba0-23da-5b2a-a597-02b68b6dc7c4"/><upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="a4cf493e-a9be-5d39-9f96-4f5d9258f617" name="" value="1"/><lowerValue xmi:type="uml:LiteralInteger" xmi:id="00520d53-a39e-5bc5-bc5e-fb658d9853e8" name="" value="1"/></ownedParameter>
+                  </ownedOperation>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Dependency" xmi:id="80c4ff3a-d4ad-5f5f-850b-5b51bde60d42" name="" supplier="16889a6c-3c44-5d36-9c1c-5bb029650281" client="d9cc580c-c9e7-5c96-9f28-071c90eef159"/>
+              </packagedElement>
+              <packagedElement xmi:type="uml:Package" xmi:id="d990f1a0-5afa-5c2a-ab0a-bc2919c12266" name="inheritance">
+                <ownedComment xmi:id="229a97b4-1e95-5c23-8652-ed06479976c1" body="Test cases for multiple inheritance." annotatedElement="d990f1a0-5afa-5c2a-ab0a-bc2919c12266"/>
+                <packagedElement xmi:type="uml:Class" xmi:id="a37fac1f-f438-5121-901c-12a646dcdb9e" name="ServiceObjectParentA">
+                  <ownedComment xmi:id="9c7c49be-16bf-57d2-84fd-ffd427b48faa" body="Parent class." annotatedElement="a37fac1f-f438-5121-901c-12a646dcdb9e"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="47faac2c-db23-5297-a7b0-a614aec94dd8" name="ServiceObjectParentB">
+                  <ownedComment xmi:id="83941c94-1fd4-58c2-a643-f9c9b5ea3d4a" body="Parent class." annotatedElement="47faac2c-db23-5297-a7b0-a614aec94dd8"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="73721967-96f9-57aa-b28a-63493e6b59af" name="ServiceObjectChild">
+                  <ownedComment xmi:id="3dd59803-0793-5704-ab54-f55f71bcd44d" body="Expected: 9193." annotatedElement="73721967-96f9-57aa-b28a-63493e6b59af"/>
+                  <generalization xmi:id="efd32f35-edef-5ff2-bae1-bd3e8b26e231" isSubstitutable="true" general="a37fac1f-f438-5121-901c-12a646dcdb9e"/>
+                  <generalization xmi:id="6607f840-3ce9-5880-bb22-225e762281c8" isSubstitutable="true" general="47faac2c-db23-5297-a7b0-a614aec94dd8"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="938fe48e-7104-5f5c-803a-fa712fe769b7" name="DomainObjectParentA">
+                  <ownedComment xmi:id="ed17a3a2-53af-5bc9-a907-01f53690a8cb" body="Parent class." annotatedElement="938fe48e-7104-5f5c-803a-fa712fe769b7"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="862b1dd7-4526-598f-9325-6c87896a9212" name="DomainObjectParentB">
+                  <ownedComment xmi:id="27c0e916-54ab-52ac-838b-a868e97f3ae2" body="Parent class." annotatedElement="862b1dd7-4526-598f-9325-6c87896a9212"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="119cc2a4-c97a-5cfc-a7ce-434d731de3f0" name="DomainObjectChild">
+                  <ownedComment xmi:id="7b6172bc-2a6d-505d-a814-e4b49bf111e8" body="Expected: 9193." annotatedElement="119cc2a4-c97a-5cfc-a7ce-434d731de3f0"/>
+                  <generalization xmi:id="bc4eb05f-a9d4-59d2-87d1-f5e3b73e2111" isSubstitutable="true" general="938fe48e-7104-5f5c-803a-fa712fe769b7"/>
+                  <generalization xmi:id="2a928c1a-accd-5734-b704-317cf23d0cc6" isSubstitutable="true" general="862b1dd7-4526-598f-9325-6c87896a9212"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="9b257e91-aabf-5ab5-baad-bce13b819512" name="QueryObjectParentA">
+                  <ownedComment xmi:id="42c269c4-29c8-5f63-9a7a-d85988f08379" body="Parent class." annotatedElement="9b257e91-aabf-5ab5-baad-bce13b819512"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="a9c09c66-795b-5cf2-9a66-cb101472d67b" name="QueryObjectParentB">
+                  <ownedComment xmi:id="49863e23-9bf3-543f-9e50-ab6e052929aa" body="Parent class." annotatedElement="a9c09c66-795b-5cf2-9a66-cb101472d67b"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="9644224f-3c9c-588a-bfab-ebd141390072" name="QueryObjectChild">
+                  <ownedComment xmi:id="d62f4bc4-e9f5-53d1-a19d-d2d63a6066af" body="Expected: 9193." annotatedElement="9644224f-3c9c-588a-bfab-ebd141390072"/>
+                  <generalization xmi:id="6a0535b0-cb6f-570f-8861-9bdd2fbf65f7" isSubstitutable="true" general="9b257e91-aabf-5ab5-baad-bce13b819512"/>
+                  <generalization xmi:id="db4db4d6-c37e-5a04-9fde-3ddc08a3e19a" isSubstitutable="true" general="a9c09c66-795b-5cf2-9a66-cb101472d67b"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="59b23eb8-c7f3-5943-90c2-bbadd700076b" name="POJOParentA">
+                  <ownedComment xmi:id="40c325c8-ac9d-5de7-af32-1f2cb1a016d9" body="Parent class." annotatedElement="59b23eb8-c7f3-5943-90c2-bbadd700076b"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="574adf8b-ad07-5582-96ba-bbc1f4678a92" name="POJOParentB">
+                  <ownedComment xmi:id="a6014543-9c84-5d96-864e-4d705de31d2c" body="Parent class." annotatedElement="574adf8b-ad07-5582-96ba-bbc1f4678a92"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="12f72c20-da8e-560d-8eac-845a35394733" name="POJOChild">
+                  <ownedComment xmi:id="2fdff235-2431-55be-aaec-ae4e3a25c87b" body="Expected: 9193 (mandatory, as before)." annotatedElement="12f72c20-da8e-560d-8eac-845a35394733"/>
+                  <generalization xmi:id="4cc4632f-b477-53e3-80e7-51c92653a34b" isSubstitutable="true" general="59b23eb8-c7f3-5943-90c2-bbadd700076b"/>
+                  <generalization xmi:id="799c70ff-162f-541e-b4f1-93528dcc015f" isSubstitutable="true" general="574adf8b-ad07-5582-96ba-bbc1f4678a92"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="6e2876bb-ffa3-53a7-ba27-699f4f954899" name="SingleParentServiceObject">
+                  <ownedComment xmi:id="a2f21722-65ed-573a-814a-e20b6dd2c523" body="Expected: no message." annotatedElement="6e2876bb-ffa3-53a7-ba27-699f4f954899"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="2ec0c4d9-7ce5-5202-85bf-e2918d808e51" name="ExcludedServiceObjectParentA">
+                  <ownedComment xmi:id="07a2f5fb-b6f7-5651-918c-18b658e506fc" body="Parent class." annotatedElement="2ec0c4d9-7ce5-5202-85bf-e2918d808e51"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="b18cff63-1871-5f4f-b677-25bfc679d9c9" name="ExcludedServiceObjectParentB">
+                  <ownedComment xmi:id="8cbb52b1-972c-5e71-a013-c681bc8f894b" body="Parent class." annotatedElement="b18cff63-1871-5f4f-b677-25bfc679d9c9"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="c0524717-870e-5180-80e5-56de4530ab91" name="ExcludedServiceObjectChild">
+                  <ownedComment xmi:id="5e97888d-47b2-565b-b288-dbbc9ab31233" body="Expected: no message, 9193 excluded in the pom." annotatedElement="c0524717-870e-5180-80e5-56de4530ab91"/>
+                  <generalization xmi:id="a5b4355b-5a84-55b2-9210-03b4f010400f" isSubstitutable="true" general="2ec0c4d9-7ce5-5202-85bf-e2918d808e51"/>
+                  <generalization xmi:id="7344f18a-4a86-55a3-a253-161c4b7e32cd" isSubstitutable="true" general="b18cff63-1871-5f4f-b677-25bfc679d9c9"/>
+                </packagedElement>
+              </packagedElement>
+            </packagedElement>
+          </packagedElement>
+        </packagedElement>
+      </packagedElement>
+    </packagedElement>
+    <profileApplication xmi:id="1ed275bf-fa4e-5ee3-a155-d7c972658751">
+      <eAnnotations xmi:id="8d4c2e02-8653-5d1e-8b0a-b3c47bd4308a" source="http://www.eclipse.org/uml2/2.0.0/UML">
+        <references xmi:type="ecore:EPackage" href="JMM.profile.uml#_Jo9yZum6EfGDzO32JuuAbw"/>
+      </eAnnotations>
+      <appliedProfile href="JMM.profile.uml#1343d0db-c83a-423c-ab17-a08901c7a7e2"/>
+    </profileApplication>
+  </uml:Model>
+  <JMM:POJO xmi:id="a1863d9c-d295-59bb-b9c6-65c8bfb909d7" base_Class="16889a6c-3c44-5d36-9c1c-5bb029650281"/>
+  <JMM:POJO xmi:id="c8a89945-8582-5f0b-af38-9701b3ea99cb" base_Class="5fa56952-0916-587d-9ab7-0e1cbce3205e"/>
+  <JMM:POJO xmi:id="8693202c-c968-5c40-a0f4-1d6407b0d0e9" base_Class="5767c109-9adf-51ad-97ce-1576557c884c"/>
+  <JMM:POJO xmi:id="b4fb597d-99d0-5d14-8e5c-9855a39701e9" base_Class="4fe75794-b221-53d8-91de-5ab187e8f3f8"/>
+  <JMM:POJO xmi:id="d6145532-e585-5e3e-b4be-17c6289b477e" base_Class="3645f161-7e7a-566f-ba61-50463df04b04"/>
+  <JMM:POJO xmi:id="5c5dd9b9-b96c-5eaa-aaee-980bd12aa8c7" base_Class="289b0aae-5484-5458-b9da-468af3a9d678"/>
+  <JMM:TypeRestriction xmi:id="693ee440-2a7b-5f2f-b399-192ffa075320" base_Property="6a0b033d-4ac4-56ec-96cf-1b1a263e1757">
+    <allowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Cat</allowedTypes>
+    <allowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Puppy</allowedTypes>
+  </JMM:TypeRestriction>
+  <JMM:TypeRestriction xmi:id="75d4003f-1297-5ac0-a6e9-28071f0cb5ef" base_Property="8c0f681d-7189-5970-ae5d-2ab9bd95939d">
+    <notAllowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Dog</notAllowedTypes>
+  </JMM:TypeRestriction>
+  <JMM:TypeRestriction xmi:id="6d296613-07cb-5b85-bb44-56c87d03bd2e" base_Property="821ca808-ecdf-50a1-868a-e74e4446acc8" allowSubtypes="false">
+    <allowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Dog</allowedTypes>
+  </JMM:TypeRestriction>
+  <JMM:TypeRestriction xmi:id="13665629-4722-5a86-9be6-fb427993d646" base_Property="2299e987-2aa0-5ecd-a269-b6817ad040af">
+    <allowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Cat</allowedTypes>
+    <notAllowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Dog</notAllowedTypes>
+  </JMM:TypeRestriction>
+  <JMM:TypeRestriction xmi:id="ed0930dd-9044-570f-a10e-7d6ed0549514" base_Property="a27a4bf2-e513-551c-892a-e93c337c650c"/>
+  <JMM:TypeRestriction xmi:id="3e43e938-0e4e-5741-a2cb-e700755bf9e1" base_Property="e17cbc08-90bd-557c-8849-7e567248424d">
+    <allowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Stone</allowedTypes>
+  </JMM:TypeRestriction>
+  <JMM:TypeRestriction xmi:id="81aa7eff-9dc3-58b3-8d2c-012a50d3c329" base_Property="fdba332e-0940-5d09-87aa-9c92c071b266">
+    <allowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Cat</allowedTypes>
+    <allowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Fish</allowedTypes>
+    <allowedTypes>Cat</allowedTypes>
+  </JMM:TypeRestriction>
+  <JMM:TypeRestriction xmi:id="1d7f40be-87ba-5ed2-b198-00e006ff8bf6" base_Property="76578658-0915-5ac9-9882-a2b06308d265" allowSubtypes="false">
+    <notAllowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Dog</notAllowedTypes>
+  </JMM:TypeRestriction>
+  <JMM:TypeRestriction xmi:id="c9561b03-e3a5-561c-b662-ba2fa674e0b9" base_Property="87a52346-0595-5c74-9aa4-58deee5e9c04">
+    <allowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Cat</allowedTypes>
+    <notAllowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Dog</notAllowedTypes>
+  </JMM:TypeRestriction>
+  <JMM:TypeRestriction xmi:id="767865f9-b046-5f0d-8df1-be81564a4782" base_Dependency="80c4ff3a-d4ad-5f5f-850b-5b51bde60d42">
+    <allowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Cat</allowedTypes>
+    <notAllowedTypes>com.anaptecs.jeaf.junit.checks.typerestriction.Dog</notAllowedTypes>
+  </JMM:TypeRestriction>
+  <JMM:TypeRestriction xmi:id="edc8e80e-7f3d-5d0e-a8a7-cc0fdbe111cf" base_Parameter="b52e2ba0-23da-5b2a-a597-02b68b6dc7c4"/>
+  <JMM:ServiceObject xmi:id="599ffcec-d7fe-5f7f-ad99-bd37b0d2c091" base_Class="a37fac1f-f438-5121-901c-12a646dcdb9e"/>
+  <JMM:ServiceObject xmi:id="04c5b067-c3c0-5e44-90f8-9b01526c8d9f" base_Class="47faac2c-db23-5297-a7b0-a614aec94dd8"/>
+  <JMM:ServiceObject xmi:id="2473df74-3b5a-5a7a-a87a-1059de6960b1" base_Class="73721967-96f9-57aa-b28a-63493e6b59af"/>
+  <JMM:DomainObject xmi:id="04ee1900-48ad-59cd-ad47-6b20a2555d88" base_Class="938fe48e-7104-5f5c-803a-fa712fe769b7"/>
+  <JMM:DomainObject xmi:id="f2ab9c2a-25ff-545e-8ae3-7c92a4083ebb" base_Class="862b1dd7-4526-598f-9325-6c87896a9212"/>
+  <JMM:DomainObject xmi:id="bfe8eea7-9da8-5dd1-a254-51509e7858ae" base_Class="119cc2a4-c97a-5cfc-a7ce-434d731de3f0"/>
+  <JMM:QueryObject xmi:id="b529e818-e80e-5ef3-8e31-1fdd8015c402" base_Class="9b257e91-aabf-5ab5-baad-bce13b819512"/>
+  <JMM:QueryObject xmi:id="3399cb5a-29bd-58db-8da5-4575b57b6408" base_Class="a9c09c66-795b-5cf2-9a66-cb101472d67b"/>
+  <JMM:QueryObject xmi:id="e289fe22-a141-5809-afe6-6a07e8a3349c" base_Class="9644224f-3c9c-588a-bfab-ebd141390072"/>
+  <JMM:POJO xmi:id="8707443d-3dba-5703-8931-145a07d554a5" base_Class="59b23eb8-c7f3-5943-90c2-bbadd700076b"/>
+  <JMM:POJO xmi:id="a295a0e7-a33c-54d1-9ee3-60e3b8105026" base_Class="574adf8b-ad07-5582-96ba-bbc1f4678a92"/>
+  <JMM:POJO xmi:id="5b69cf3d-fbb8-58b8-8ba4-0e663804e6aa" base_Class="12f72c20-da8e-560d-8eac-845a35394733"/>
+  <JMM:ServiceObject xmi:id="d3847599-4365-5bc3-905b-c9eda71a8610" base_Class="6e2876bb-ffa3-53a7-ba27-699f4f954899"/>
+  <JMM:ServiceObject xmi:id="e228127e-236f-52bc-a738-c61810e662d0" base_Class="2ec0c4d9-7ce5-5202-85bf-e2918d808e51"/>
+  <JMM:ServiceObject xmi:id="38e7c19c-a709-595d-a2fd-25f1a1657b85" base_Class="b18cff63-1871-5f4f-b677-25bfc679d9c9"/>
+  <JMM:ServiceObject xmi:id="f822bdc6-26f0-586e-bd2f-69e2de8422ed" base_Class="c0524717-870e-5180-80e5-56de4530ab91"/>
+</xmi:XMI>

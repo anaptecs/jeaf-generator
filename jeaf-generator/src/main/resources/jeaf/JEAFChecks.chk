@@ -61,6 +61,8 @@ context POJO if runChecks("POJO") && ignore() == false && (generateEqualsAndHash
 
 context POJO if runChecks("POJO") && ignore() == false && this.parents().size > 0 ERROR this.getErrorMessage("9193", { this.qualifiedName(), this.parents().qualifiedName().toString(", ")}) : this.parents().size == 1;
 context POJO if runChecks("POJO") && ignore() == false && this.parents().size > 0 ERROR this.getErrorMessage("9194", { this.qualifiedName()}) : this.parents().first().asClass().hasTemplateParameter() == false;
+// Multiple inheritance of other classes (non-mandatory). The stereotype is tested first, as runChecks(...) fails for classes of template parameters.
+context Class if this.getMultipleInheritanceStereotype() != null && runChecks(this.getMultipleInheritanceStereotype()) && ignore() == false && this.isNonMandatoryCheckActive("9193") ERROR this.getErrorMessage("9193", { this.qualifiedName(), this.parents().qualifiedName().toString(", ")}) : this.parents().size <= 1;
 
 context POJO if runChecks("POJO") && ignore() == false && templateBinding.isEmpty == false ERROR this.getErrorMessage("9167", {this.getElementShortNameForMessage()}): templateBinding.first().parameterSubstitution.isEmpty == false && templateBinding.first().parameterSubstitution.first().actual != null;
 
