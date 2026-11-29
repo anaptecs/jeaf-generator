@@ -34,7 +34,7 @@ import openapitools.JSON;
 
 
 /**
- * Company
+ * ## Important&lt;br&gt; * This class can be used for ...&lt;br&gt; &lt;br&gt; ## Details&lt;br&gt; * further *details* in markdown 
  */
 @JsonPropertyOrder({
   Company.JSON_PROPERTY_NAME,

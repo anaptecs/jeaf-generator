@@ -15,6 +15,19 @@ import com.anaptecs.annotations.MyNotNullProperty;
 import com.anaptecs.jeaf.tools.api.validation.ValidationTools;
 import com.anaptecs.jeaf.xfun.api.common.ObjectIdentity;
 
+/**
+ * <h2>Important</h2>
+ * <ul>
+ * <li>This class can be used for ...</li>
+ * </ul>
+ * <h2>Details</h2>
+ * <ul>
+ * <li>further <em>details</em> in markdown</li>
+ * </ul>
+ *
+ * @author JEAF Generator
+ * @version JEAF Release 1.6.x
+ */
 @Valid
 public class Company extends Partner {
   /**

@@ -28,6 +28,9 @@ public class JustAType implements ServiceObject {
   @Deprecated
   public static final String LEGACY = "legacy";
 
+  /**
+   * New description
+   */
   private int attribute;
 
   /**
@@ -86,6 +89,9 @@ public class JustAType implements ServiceObject {
    * Class implements builder to create a new instance of class <code>JustAType</code>.
    */
   public static class Builder {
+    /**
+     * New description
+     */
     private int attribute;
 
     /**
@@ -164,6 +170,7 @@ public class JustAType implements ServiceObject {
 
   /**
    * Method returns attribute {@link #attribute}.<br/>
+   * New description
    *
    * @return int Value to which {@link #attribute} is set.
    */
@@ -173,6 +180,7 @@ public class JustAType implements ServiceObject {
 
   /**
    * Method sets attribute {@link #attribute}.<br/>
+   * New description
    *
    * @param pAttribute Value to which {@link #attribute} should be set.
    */

@@ -62,6 +62,7 @@ import com.anaptecs.jeaf.fwk.generator.workflow.GenerationProfiler;
 import com.anaptecs.jeaf.fwk.tools.message.generator.ConversionResult;
 import com.anaptecs.jeaf.fwk.tools.message.generator.ExcelToMessageResourceConverter;
 import com.anaptecs.jeaf.fwk.tools.message.generator.MessageConstantsGenerator;
+import com.anaptecs.jeaf.generator.ErrorCodes;
 import com.anaptecs.jeaf.tools.api.Tools;
 import com.anaptecs.jeaf.tools.api.file.FileTools;
 import com.anaptecs.jeaf.tools.api.performance.Stopwatch;
@@ -3735,8 +3736,7 @@ public class GeneratorMojo extends AbstractMojo {
       try {
         String lStartOfFile = FileTools.getFileTools().readLinesAsString(lNextFile, 0, 5);
         if (lStartOfFile.contains("file:/")) {
-          this.getLog().warn("Warning: [9102] " + lNextFile
-              + " seems to use file system references. This might lead to portabilty issues with the exported XMI files. For further details please refer to https://www.jeaf-generator.io/developer-guide/error-codes");
+          this.getLog().warn("Warning: [9102] " + ErrorCodes.LOCAL_FILE_PATH_IN_XMI.toString(new String[] { lNextFile }));
         }
       }
       catch (IOException e) {

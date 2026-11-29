@@ -636,6 +636,12 @@ components:
 
     # com.anaptecs.jeaf.junit.openapi.base.Company
     Company:
+      description: |
+        ## Important<br>
+        * This class can be used for ...<br>
+        <br>
+        ## Details<br>
+        * further *details* in markdown
       allOf:
         - $ref: '#/components/schemas/Partner'
         - type: object

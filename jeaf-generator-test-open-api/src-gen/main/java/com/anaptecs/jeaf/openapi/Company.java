@@ -22,9 +22,9 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.List;
 /**
- * Company
+ * ## Important&lt;br&gt; * This class can be used for ...&lt;br&gt; &lt;br&gt; ## Details&lt;br&gt; * further *details* in markdown 
  */
-
+@Schema(description = "## Important<br> * This class can be used for ...<br> <br> ## Details<br> * further *details* in markdown ")
 
 
 public class Company extends Partner {
