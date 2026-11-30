@@ -65,6 +65,10 @@
 							<modelElementName>com.anaptecs.jeaf.junit.checks.templatebinding.ExcludedBoundPOJO</modelElementName>
 							<excludedChecks>9225</excludedChecks>
 						</nonMandatoryCheckExclusion>
+						<nonMandatoryCheckExclusion>
+							<modelElementName>com.anaptecs.jeaf.junit.checks.deprecatedreferences.User.excludedProperty</modelElementName>
+							<excludedChecks>9227</excludedChecks>
+						</nonMandatoryCheckExclusion>
 					</nonMandatoryCheckExclusions>
 
 					<!-- The model contains errors on purpose, only the checks are of interest. -->
