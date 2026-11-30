@@ -87,6 +87,12 @@ context Class if this.getNearestPackage().runChecks() && ignore() == false && te
 context Class if this.getNearestPackage().runChecks() && ignore() == false && templateBinding.size == 1 ERROR this.getErrorMessage("9178", {this.getNearestPackage().qualifiedName() + "." + this.name}): templateBinding.parameterSubstitution.size > 0;
 context Class if this.getNearestPackage().runChecks() && ignore() == false && allowTypeWildcardsForGenerics() == false && templateBinding.size == 1 ERROR this.getErrorMessage("9178", {this.getNearestPackage().qualifiedName() + "." + this.name}): templateBinding.parameterSubstitution.select(e|e.actual == null).size == 0;
 
+// References from elements that are not deprecated (also not via their owners) to deprecated elements.
+context Property if this.getNearestPackage().runChecks() && ignore() == false && this.isPropertyWithDeprecatedType() && this.isNonMandatoryCheckActive("9227") WARNING this.getWarningMessage("9227", {this.getElementNameForMessage(), "type", this.getQuotedTypeName()}): this.isDeprecatedIncludingOwners();
+context Parameter if this.getNearestPackage().runChecks() && ignore() == false && this.isParameterWithDeprecatedType() && this.isNonMandatoryCheckActive("9227") WARNING this.getWarningMessage("9227", {this.getElementNameForMessage(), "type", this.getQuotedTypeName()}): this.isDeprecatedIncludingOwners();
+context Operation if this.getNearestPackage().runChecks() && ignore() == false && this.hasDeprecatedReturnType() && this.isNonMandatoryCheckActive("9227") WARNING this.getWarningMessage("9227", {this.getElementNameForMessage() + "()", "return type", this.getReturnResult().getQuotedTypeName()}): this.isDeprecatedIncludingOwners();
+context Class if this.getNearestPackage().runChecks() && ignore() == false && this.getDeprecatedParents().isEmpty == false && this.isNonMandatoryCheckActive("9227") WARNING this.getWarningMessage("9227", {this.getNearestPackage().qualifiedName() + "." + this.name, "parent class", this.getQuotedDeprecatedParentNames()}): this.isDeprecatedIncludingOwners();
+
 
 // Checks for stereotype DomainObject
 context DomainObject if runChecks("DomainObject") && ignore() == false ERROR this.getErrorMessage("9124", {"DomainObject", name}): ownedAttribute.select(e|e.isPropertySuppressed() == false).forAll( a | a.type != null);

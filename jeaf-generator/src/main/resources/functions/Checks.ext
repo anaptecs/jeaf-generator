@@ -134,4 +134,41 @@ cached List[JMM::ValidationGroup] getValidationGroupsWithSameIdentifier(JMM::Val
 
 cached List[JMM::ValidationGroup] getOpenAPIValidationGroups(uml::Model model):
 	model.getAllValidationGroupsFromModel().select(e|e.openAPIValidationGroup);
+
+
+// Like in Java an element also counts as deprecated if one of its owners (e.g. class of a property) is deprecated.
+cached boolean isDeprecatedIncludingOwners(uml::Element element):
+	if element == null
+	then false
+	else (element.isInstanceOfMetaclass("org.eclipse.uml2.uml.NamedElement") && ((uml::NamedElement) element).isDeprecated()) || element.owner.isDeprecatedIncludingOwners();
+
+
+cached boolean hasDeprecatedType(uml::TypedElement element):
+	element.type != null && element.type.isDeprecated();
+
+
+// Ends owned by an association are not part of a class.
+cached boolean isPropertyWithDeprecatedType(uml::Property property):
+	property.isProperty() && property.owner.isInstanceOfMetaclass("org.eclipse.uml2.uml.Association") == false && property.hasDeprecatedType();
+
+
+// Return parameters are checked with their operation.
+cached boolean isParameterWithDeprecatedType(uml::Parameter parameter):
+	parameter.isParameter() && parameter.direction.toString() != "return" && parameter.hasDeprecatedType();
+
+
+cached boolean hasDeprecatedReturnType(uml::Operation operation):
+	operation.isOperation() && operation.getReturnResult() != null && operation.getReturnResult().hasDeprecatedType();
+
+
+cached String getQuotedTypeName(uml::TypedElement element):
+	"'" + element.type.qualifiedName() + "'";
+
+
+cached List[uml::Classifier] getDeprecatedParents(uml::Class class):
+	class.parents().select(e|e.isDeprecated());
+
+
+cached String getQuotedDeprecatedParentNames(uml::Class class):
+	class.getDeprecatedParents().collect(e|"'" + e.qualifiedName() + "'").toString(", ");
  

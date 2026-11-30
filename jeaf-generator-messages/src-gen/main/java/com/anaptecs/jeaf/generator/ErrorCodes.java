@@ -863,6 +863,13 @@ public final class ErrorCodes {
    * Java generics without stereotype.
    */
   public static final ErrorCode TEMPLATE_BINDING_FOR_OPENAPI_DATA_TYPE;
+
+  /**
+   * Elements that are not deprecated should not use deprecated elements, as these will be removed in the future. Either
+   * the element has to be deprecated as well or it has to use another element. Otherwise the generated code causes
+   * deprecation warnings of the Java compiler. Elements of a deprecated class or operation count as deprecated.
+   */
+  public static final ErrorCode USES_DEPRECATED_ELEMENT;
   /**
    * Static initializer contains initialization for all generated constants.
    */
@@ -1012,6 +1019,7 @@ public final class ErrorCodes {
     TYPE_RESTRICTION_ALLOW_SUBTYPES_WITHOUT_EFFECT = lRepository.getErrorCode(9224);
     TEMPLATE_BINDING_WITH_JAVA_CLASS_STEREOTYPE = lRepository.getErrorCode(9225);
     TEMPLATE_BINDING_FOR_OPENAPI_DATA_TYPE = lRepository.getErrorCode(9226);
+    USES_DEPRECATED_ELEMENT = lRepository.getErrorCode(9227);
     // Handle all localized strings.
   }
 

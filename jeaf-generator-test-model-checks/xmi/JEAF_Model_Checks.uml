@@ -105,6 +105,47 @@
                   </templateBinding>
                 </packagedElement>
               </packagedElement>
+              <packagedElement xmi:type="uml:Package" xmi:id="d9c6c992-2fb0-58df-8024-0dfa27037af9" name="deprecatedreferences">
+                <ownedComment xmi:id="e04d0b60-f4db-5706-b114-c2419be48235" body="Test cases for references to deprecated elements." annotatedElement="d9c6c992-2fb0-58df-8024-0dfa27037af9"/>
+                <packagedElement xmi:type="uml:Class" xmi:id="069621ca-d462-5bc4-92f8-777e128ba111" name="DeprecatedType">
+                  <ownedComment xmi:id="66152c45-654d-5801-9877-14e78ba34d6e" body="Deprecated type." annotatedElement="069621ca-d462-5bc4-92f8-777e128ba111"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="34cb1452-1ad0-504b-826b-d3662a11ebab" name="DeprecatedParent">
+                  <ownedComment xmi:id="66c82168-0fd4-514d-a51f-0dfc2db86d39" body="Deprecated parent class." annotatedElement="34cb1452-1ad0-504b-826b-d3662a11ebab"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="2ed7e74d-837a-5e15-acd1-9ee8422e6fae" name="User">
+                  <ownedComment xmi:id="faf00391-5b58-5fe9-a168-bf0463c5c6f9" body="Not deprecated class that uses deprecated elements." annotatedElement="2ed7e74d-837a-5e15-acd1-9ee8422e6fae"/>
+                  <ownedAttribute xmi:id="168e5eb9-e119-5281-9a9a-3a4f4e052f96" name="usesDeprecatedType" visibility="private" type="069621ca-d462-5bc4-92f8-777e128ba111"><ownedComment xmi:id="bb314d33-8b0c-5df5-b5ff-36a3059f086b" body="Expected: 9227 (type)." annotatedElement="168e5eb9-e119-5281-9a9a-3a4f4e052f96"/></ownedAttribute>
+                  <ownedAttribute xmi:id="879f4963-83c2-509f-9db3-a8de1df800c4" name="deprecatedProperty" visibility="private" type="069621ca-d462-5bc4-92f8-777e128ba111"><ownedComment xmi:id="9e4044e6-d20f-576b-8e14-751fa5b09644" body="Expected: no message, property is deprecated." annotatedElement="879f4963-83c2-509f-9db3-a8de1df800c4"/></ownedAttribute>
+                  <ownedAttribute xmi:id="f66e3b52-e759-5840-9855-d1e23d5a7acb" name="excludedProperty" visibility="private" type="069621ca-d462-5bc4-92f8-777e128ba111"><ownedComment xmi:id="9c6160c0-2b56-5dd8-94aa-407b5411d0ce" body="Expected: no message, 9227 excluded in the pom." annotatedElement="f66e3b52-e759-5840-9855-d1e23d5a7acb"/></ownedAttribute>
+                  <ownedOperation xmi:id="7a339ccb-033e-5f6b-a781-2039196e59cb" name="withDeprecatedParameter" visibility="public">
+                    <ownedComment xmi:id="c64ae2e8-70b6-546b-9b20-a47c711c7623" body="Expected: 9227 for parameter pDeprecated." annotatedElement="7a339ccb-033e-5f6b-a781-2039196e59cb"/>
+                    <ownedParameter xmi:id="122e24fc-d34c-53dd-aeae-f451c9ee9e26" name="pDeprecated" type="069621ca-d462-5bc4-92f8-777e128ba111"><ownedComment xmi:id="ca20e90a-95ab-5c6b-b90f-9acbcddb04ed" body="Expected: 9227 (type)." annotatedElement="122e24fc-d34c-53dd-aeae-f451c9ee9e26"/></ownedParameter>
+                    <ownedParameter xmi:id="386c46ec-730a-553d-8dc6-a0d8ed1ab7b7" name="" direction="return"><type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/></ownedParameter>
+                  </ownedOperation>
+                  <ownedOperation xmi:id="2dc35ac3-3066-5096-a94e-801726db1c6a" name="withDeprecatedReturnType" visibility="public">
+                    <ownedComment xmi:id="8f3bcbea-a20b-5982-9fae-7515f2ec3be1" body="Expected: 9227 (return type)." annotatedElement="2dc35ac3-3066-5096-a94e-801726db1c6a"/>
+                    <ownedParameter xmi:id="f3b538d9-a441-562c-9874-7ed3bcac5e75" name="" direction="return" type="069621ca-d462-5bc4-92f8-777e128ba111"/>
+                  </ownedOperation>
+                  <ownedOperation xmi:id="72d7d0a7-6435-5d44-8125-79903b1878e7" name="deprecatedOperation" visibility="public">
+                    <ownedComment xmi:id="654f149a-f149-5354-99c0-f9036b97da46" body="Expected: no message, operation is deprecated." annotatedElement="72d7d0a7-6435-5d44-8125-79903b1878e7"/>
+                    <ownedParameter xmi:id="1fde57b6-8d27-5bac-9020-187a553bb6d2" name="pDeprecated" type="069621ca-d462-5bc4-92f8-777e128ba111"><ownedComment xmi:id="b2c1fbf0-082f-5fc7-99d5-f808435eb855" body="Expected: no message, operation is deprecated." annotatedElement="1fde57b6-8d27-5bac-9020-187a553bb6d2"/></ownedParameter>
+                    <ownedParameter xmi:id="44923b97-1e1e-5d6d-a553-a981c755415d" name="" direction="return" type="069621ca-d462-5bc4-92f8-777e128ba111"/>
+                  </ownedOperation>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="f699c5b8-138d-5494-a1d5-450e158dfb92" name="DeprecatedUser">
+                  <ownedComment xmi:id="60a4f1df-a0f1-5cc9-858a-7f9fce00f5a5" body="Deprecated class." annotatedElement="f699c5b8-138d-5494-a1d5-450e158dfb92"/>
+                  <ownedAttribute xmi:id="3b238c34-fb71-5768-bb44-c162a39cf91c" name="ofDeprecatedClass" visibility="private" type="069621ca-d462-5bc4-92f8-777e128ba111"><ownedComment xmi:id="ab2a293f-50e6-515e-814c-e675f86d8372" body="Expected: no message, class is deprecated." annotatedElement="3b238c34-fb71-5768-bb44-c162a39cf91c"/></ownedAttribute>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="c4fa34c1-6845-545e-ad9c-13032e3ca4df" name="Child">
+                  <ownedComment xmi:id="eae9b256-4f42-5cd1-8df4-0c3c46a72037" body="Expected: 9227 (parent class)." annotatedElement="c4fa34c1-6845-545e-ad9c-13032e3ca4df"/>
+                  <generalization xmi:id="f4656ec4-4240-57d8-ada8-97e294dd1f93" isSubstitutable="true" general="34cb1452-1ad0-504b-826b-d3662a11ebab"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="39948b21-3dca-551d-9265-5341037fc4e4" name="DeprecatedChild">
+                  <ownedComment xmi:id="288815ff-a512-5026-98ac-96e8f79ba88e" body="Expected: no message, class is deprecated." annotatedElement="39948b21-3dca-551d-9265-5341037fc4e4"/>
+                  <generalization xmi:id="0c942462-3489-57bd-af63-43049efa5f14" isSubstitutable="true" general="34cb1452-1ad0-504b-826b-d3662a11ebab"/>
+                </packagedElement>
+              </packagedElement>
               <packagedElement xmi:type="uml:Package" xmi:id="d990f1a0-5afa-5c2a-ab0a-bc2919c12266" name="inheritance">
                 <ownedComment xmi:id="229a97b4-1e95-5c23-8652-ed06479976c1" body="Test cases for multiple inheritance." annotatedElement="d990f1a0-5afa-5c2a-ab0a-bc2919c12266"/>
                 <packagedElement xmi:type="uml:Class" xmi:id="a37fac1f-f438-5121-901c-12a646dcdb9e" name="ServiceObjectParentA">
@@ -244,4 +285,16 @@
   <JMM:DomainObject xmi:id="8ead447d-37cb-558f-8837-80c62e79eded" base_Class="7a5369ae-7821-59e2-96af-fe4a5fbf6031"/>
   <JMM:OpenAPIDataType xmi:id="60767c9d-389d-594a-b3e4-14020dea78c0" base_Class="786a5016-0123-5cb8-9e6d-8a2f82ef7752"/>
   <JMM:POJO xmi:id="9b96f674-8c8b-5a7a-ac98-aa2fdef783c2" base_Class="9a262860-7eb2-51b3-b92c-8f1a269dddb7"/>
+  <JMM:POJO xmi:id="ac1a32b2-c330-5b0a-87e3-d0ca70b527bd" base_Class="069621ca-d462-5bc4-92f8-777e128ba111"/>
+  <JMM:JEAFDeprecated xmi:id="da6fa8ec-89bf-5b16-907f-675fe32bb58f" base_Element="069621ca-d462-5bc4-92f8-777e128ba111" description="Replaced by a newer version." since="1.0" removedWith="2.0"/>
+  <JMM:POJO xmi:id="e69dae10-2b99-53c3-9ec4-448ec1a7279c" base_Class="34cb1452-1ad0-504b-826b-d3662a11ebab"/>
+  <JMM:JEAFDeprecated xmi:id="e7693c7d-f375-5afb-9e72-b22cda214e3d" base_Element="34cb1452-1ad0-504b-826b-d3662a11ebab" description="Replaced by a newer version." since="1.0" removedWith="2.0"/>
+  <JMM:JEAFDeprecated xmi:id="c4c701e6-3be6-5a99-8d8a-fdeb3f5f2849" base_Element="879f4963-83c2-509f-9db3-a8de1df800c4" description="Replaced by a newer version." since="1.0" removedWith="2.0"/>
+  <JMM:JEAFDeprecated xmi:id="afde2d7a-0689-537c-8e3c-ca4c08cfc697" base_Element="72d7d0a7-6435-5d44-8125-79903b1878e7" description="Replaced by a newer version." since="1.0" removedWith="2.0"/>
+  <JMM:POJO xmi:id="8c251339-f27a-535a-92f5-9e2c1dadfbf3" base_Class="2ed7e74d-837a-5e15-acd1-9ee8422e6fae"/>
+  <JMM:POJO xmi:id="0c16b657-2d0f-56c7-ac66-bf8fec3700c9" base_Class="f699c5b8-138d-5494-a1d5-450e158dfb92"/>
+  <JMM:JEAFDeprecated xmi:id="d8ad4a83-ae01-5b29-a720-7342788291db" base_Element="f699c5b8-138d-5494-a1d5-450e158dfb92" description="Replaced by a newer version." since="1.0" removedWith="2.0"/>
+  <JMM:POJO xmi:id="ae2cb6b6-1e2b-50ea-80d9-4084cfb924f5" base_Class="c4fa34c1-6845-545e-ad9c-13032e3ca4df"/>
+  <JMM:POJO xmi:id="695a90a7-864c-5c49-8ebe-b06c821d1059" base_Class="39948b21-3dca-551d-9265-5341037fc4e4"/>
+  <JMM:JEAFDeprecated xmi:id="20e76e5c-78cb-5c2a-b4de-9362cedac5bb" base_Element="39948b21-3dca-551d-9265-5341037fc4e4" description="Replaced by a newer version." since="1.0" removedWith="2.0"/>
 </xmi:XMI>
