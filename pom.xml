@@ -53,7 +53,8 @@
 		<jeaf.rest.api.version>2.0.0-RC1</jeaf.rest.api.version>
 		<jeaf.rest.impl.version>2.0.0-RC1</jeaf.rest.impl.version>
 		<jeaf.test.model.version>2.14.1-SNAPSHOT</jeaf.test.model.version>
-		<jeaf.generator.messages.version>1.27.1-SNAPSHOT</jeaf.generator.messages.version>
+		<!-- Released JEAF Generator that generates the message constants of module jeaf-generator-messages. -->
+		<jeaf.generator.messages.plugin.version>2.0.0</jeaf.generator.messages.plugin.version>
 		<jeaf-generator-annotations.version>2.0.0</jeaf-generator-annotations.version>
 		
 		<maven.plugin.plugin.version>3.16.0</maven.plugin.plugin.version>
@@ -95,6 +96,7 @@
 
 	<modules>
 		<module>jeaf-generator-code-styles</module>
+		<module>jeaf-generator-messages</module>
 		<module>jeaf-message-constants-generator</module>
 		<module>jeaf-generator-beautifier</module>
 		<module>jeaf-generator</module>
