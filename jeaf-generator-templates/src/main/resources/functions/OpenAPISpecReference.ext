@@ -6,5 +6,11 @@ extension functions::SystemProperties;
 
 cached String getOpenAPISpecReferenceLocation(JMM::OpenAPISpecReference specRef):
     if specRef.location.length > 0
-    then specRef.location 
-    else getOpenAPISpecReferenceDefaultLocation();
+    then specRef.location.asLocationPath()
+    else getOpenAPISpecReferenceDefaultLocation().asLocationPath();
+
+// The location is put in front of the file name of the referenced spec, so it has to end with "/".
+private String asLocationPath(String location):
+    if location.length == 0 || location.endsWith("/")
+    then location
+    else location + "/";
