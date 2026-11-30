@@ -38,7 +38,9 @@ cached boolean isNonMandatoryCheckActive(uml::NamedElement element, String check
 	disableAllNonMandatoryChecks() == false && element.isExcludedFromNonMandatoryChecks(checkCode) == false;
 
 cached getExclusionElementName(uml::NamedElement element):
-	if element.isClass() || element.isEnumeration() || element.isInstanceOfMetaclass("org.eclipse.uml2.uml.Interface")
+	if element.isClass() && ((uml::Class) element).templateBinding.isEmpty == false
+	then element.getNearestPackage().qualifiedName() + "." + element.name
+	else if element.isClass() || element.isEnumeration() || element.isInstanceOfMetaclass("org.eclipse.uml2.uml.Interface")
 	then element.qualifiedName()
 	else if element.isInstanceOfMetaclass("org.eclipse.uml2.uml.EnumerationLiteral")
 	then (element.owner.asNamedElement().qualifiedName() + "." + element.name)
@@ -119,6 +121,11 @@ cached String getMultipleInheritanceStereotype(uml::Class class):
 	if class.isStereotypeApplied("POJO") || class.isStereotypeApplied("OpenAPIType")
 	then null
 	else {"ServiceObject", "DomainObject", "QueryObject", "PersistentObject"}.selectFirst(e|class.isStereotypeApplied(e));
+
+
+// Applied stereotypes that generate a Java class of its own, e.g. "«POJO», «ServiceObject»".
+cached String getJavaClassStereotypeList(uml::Class class):
+	{"POJO", "ServiceObject", "DomainObject", "PersistentObject", "QueryObject"}.select(e|class.isStereotypeApplied(e)).collect(e|"«" + e + "»").toString(", ");
 
 
 cached List[JMM::ValidationGroup] getValidationGroupsWithSameIdentifier(JMM::ValidationGroup group):
