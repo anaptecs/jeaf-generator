@@ -22,7 +22,11 @@ public class CheckExclusion {
 	}
 
 	public void setExcludedChecks(String pExcludedChecks) {
-		excludedChecks.addAll(Arrays.asList(pExcludedChecks.split(";")));
+		// Whitespace around the codes (e.g. "9202; 9205" or line breaks) is ignored, empty entries are skipped.
+		if (pExcludedChecks != null) {
+			Arrays.stream(pExcludedChecks.split(";")).map(String::trim).filter(lCode -> lCode.isEmpty() == false)
+					.forEach(excludedChecks::add);
+		}
 	}
 
 	public boolean isExcludedFromCheck(String pCheckCode) {
