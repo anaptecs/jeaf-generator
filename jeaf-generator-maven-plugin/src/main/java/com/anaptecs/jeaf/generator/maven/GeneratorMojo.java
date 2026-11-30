@@ -254,6 +254,9 @@ public class GeneratorMojo extends AbstractMojo {
    * project-specific guidelines.<br/>
    * <br/>
    * It is possible to either exclude an model element from all non-mandatory checks or to just disable certain checks.
+   * Checks are referenced in <code>excludedChecks</code> by their code: built-in checks by their error code (e.g.
+   * <code>9202</code>), custom checks by their own code (e.g. <code>CUSTOM-4711</code>). Several codes are separated by
+   * <code>;</code>, whitespace around them is ignored.
    * <br/>
    * <br/>
    * <b>Model Element Naming Schema:</b>
@@ -281,6 +284,11 @@ public class GeneratorMojo extends AbstractMojo {
    * &lt;nonMandatoryCheckExclusion&gt;<br/>
    * &lt;modelElementName&gt;com.anaptecs.jeaf.junit.openapi.service1.ProductService.testSpecialHeaderParams().authorization&lt;/modelElementName><br/>
    * &lt;excludedChecks&gt;CUSTOM-001;CUSTOM-4711&lt;/excludedChecks&gt;<br/>
+   * &lt;/nonMandatoryCheckExclusion&gt;<br/>
+   * <br/>
+   * &lt;nonMandatoryCheckExclusion&gt;<br/>
+   * &lt;modelElementName&gt;com.anaptecs.jeaf.junit.openapi.Product&lt;/modelElementName&gt;<br/>
+   * &lt;excludedChecks&gt;9202;9211&lt;/excludedChecks&gt;<br/>
    * &lt;/nonMandatoryCheckExclusion&gt;<br/>
    * <br/>
    * &lt;nonMandatoryCheckExclusion&gt;<br/>
