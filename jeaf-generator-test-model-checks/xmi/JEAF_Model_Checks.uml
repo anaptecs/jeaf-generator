@@ -48,6 +48,63 @@
                 </packagedElement>
                 <packagedElement xmi:type="uml:Dependency" xmi:id="80c4ff3a-d4ad-5f5f-850b-5b51bde60d42" name="" supplier="16889a6c-3c44-5d36-9c1c-5bb029650281" client="d9cc580c-c9e7-5c96-9f28-071c90eef159"/>
               </packagedElement>
+              <packagedElement xmi:type="uml:Package" xmi:id="198a2096-0dca-5cda-be5e-abf0e03d8b64" name="templatebinding">
+                <ownedComment xmi:id="d5e51388-7937-5a36-bf4e-e04f356d6b4e" body="Test cases for classes with template binding." annotatedElement="198a2096-0dca-5cda-be5e-abf0e03d8b64"/>
+                <packagedElement xmi:type="uml:Class" xmi:id="cf46257a-7ea1-5df4-b37c-0e937a37f0ac" name="Payload">
+                  <ownedComment xmi:id="c7ffe395-4dcf-5595-bdd3-59c6842be6e8" body="Actual type of the template bindings." annotatedElement="cf46257a-7ea1-5df4-b37c-0e937a37f0ac"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="611b20f6-451d-5142-9b01-c82cae7c4bdf" name="GenericContainer">
+                  <ownedComment xmi:id="b1470351-baeb-5e00-afe3-448db388a6d3" body="Generic class with template parameter T." annotatedElement="611b20f6-451d-5142-9b01-c82cae7c4bdf"/>
+                  <ownedTemplateSignature xmi:type="uml:RedefinableTemplateSignature" xmi:id="5b9c1c9e-6bd4-5b51-aedc-19b8bf504be6" name="" visibility="public" parameter="a2ec7354-b2b1-5282-be4b-b2de980541d6">
+                    <ownedParameter xmi:type="uml:ClassifierTemplateParameter" xmi:id="a2ec7354-b2b1-5282-be4b-b2de980541d6" parameteredElement="727fb735-6112-533b-9508-2332d8b76e46">
+                      <ownedParameteredElement xmi:type="uml:Class" xmi:id="727fb735-6112-533b-9508-2332d8b76e46" name="T" templateParameter="a2ec7354-b2b1-5282-be4b-b2de980541d6"/>
+                    </ownedParameter>
+                  </ownedTemplateSignature>
+                  <ownedAttribute xmi:id="ca82bf93-f556-563c-a170-050864f0bb6e" name="value" visibility="private" type="727fb735-6112-533b-9508-2332d8b76e46"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="af508375-11ae-548c-9d04-dca7eee81e16" name="BoundOpenAPIType">
+                  <ownedComment xmi:id="a43c1c88-03f7-58a8-90cc-4d7b30100ee5" body="Expected: no message." annotatedElement="af508375-11ae-548c-9d04-dca7eee81e16"/>
+                  <templateBinding xmi:id="df4c3140-4acd-5398-bc4d-66291d67f0b3" signature="5b9c1c9e-6bd4-5b51-aedc-19b8bf504be6">
+                    <parameterSubstitution xmi:id="59748664-163d-5925-bd79-9c26bff20111" formal="a2ec7354-b2b1-5282-be4b-b2de980541d6" actual="cf46257a-7ea1-5df4-b37c-0e937a37f0ac"/>
+                  </templateBinding>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="cb1dcfa4-2556-58f2-ad52-82f0e736ba7e" name="BoundWithoutStereotype">
+                  <ownedComment xmi:id="e4187f26-e7f2-5434-b1d6-78e3654a0d06" body="Expected: no message." annotatedElement="cb1dcfa4-2556-58f2-ad52-82f0e736ba7e"/>
+                  <templateBinding xmi:id="824e350f-12ff-5883-a569-9b5e83ebe756" signature="5b9c1c9e-6bd4-5b51-aedc-19b8bf504be6">
+                    <parameterSubstitution xmi:id="85b4f4d6-9037-5ea7-9e91-c58633a41116" formal="a2ec7354-b2b1-5282-be4b-b2de980541d6" actual="cf46257a-7ea1-5df4-b37c-0e937a37f0ac"/>
+                  </templateBinding>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="3a643716-36c3-54f7-8ed3-f10d143ddba7" name="BoundPOJO">
+                  <ownedComment xmi:id="bd746160-d9a8-5cc2-a613-74fc7a72e855" body="Expected: 9225 for POJO." annotatedElement="3a643716-36c3-54f7-8ed3-f10d143ddba7"/>
+                  <templateBinding xmi:id="86a64a93-f878-5744-b285-2ec82dbef1f7" signature="5b9c1c9e-6bd4-5b51-aedc-19b8bf504be6">
+                    <parameterSubstitution xmi:id="3aafa242-53a4-5b20-bcfc-7db3a0ac38a6" formal="a2ec7354-b2b1-5282-be4b-b2de980541d6" actual="cf46257a-7ea1-5df4-b37c-0e937a37f0ac"/>
+                  </templateBinding>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="092b6a8a-df99-5ade-aff2-6736a2660441" name="BoundServiceObjectAndOpenAPIType">
+                  <ownedComment xmi:id="bd3d79a7-d4ea-532a-8e19-9a45541c3511" body="Expected: 9225 for ServiceObject." annotatedElement="092b6a8a-df99-5ade-aff2-6736a2660441"/>
+                  <templateBinding xmi:id="f8ec9a97-e689-555f-a75e-ac1056b5886f" signature="5b9c1c9e-6bd4-5b51-aedc-19b8bf504be6">
+                    <parameterSubstitution xmi:id="c6b9ffd7-a8b5-59c7-b538-7165b69430f4" formal="a2ec7354-b2b1-5282-be4b-b2de980541d6" actual="cf46257a-7ea1-5df4-b37c-0e937a37f0ac"/>
+                  </templateBinding>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="7a5369ae-7821-59e2-96af-fe4a5fbf6031" name="BoundDomainObject">
+                  <ownedComment xmi:id="e013d911-223b-575f-856a-2d74d5fd3666" body="Expected: 9225 for DomainObject." annotatedElement="7a5369ae-7821-59e2-96af-fe4a5fbf6031"/>
+                  <templateBinding xmi:id="5ca52bae-2d86-551a-8026-d9e3dedd76a4" signature="5b9c1c9e-6bd4-5b51-aedc-19b8bf504be6">
+                    <parameterSubstitution xmi:id="17ecd064-ee77-5067-b321-f3f48f90f3ec" formal="a2ec7354-b2b1-5282-be4b-b2de980541d6" actual="cf46257a-7ea1-5df4-b37c-0e937a37f0ac"/>
+                  </templateBinding>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="786a5016-0123-5cb8-9e6d-8a2f82ef7752" name="BoundOpenAPIDataType">
+                  <ownedComment xmi:id="3840bccc-9b7d-5fed-988b-bf452eba3806" body="Expected: 9226." annotatedElement="786a5016-0123-5cb8-9e6d-8a2f82ef7752"/>
+                  <templateBinding xmi:id="8c73e231-741e-5bbc-8a3a-5484f8f601ec" signature="5b9c1c9e-6bd4-5b51-aedc-19b8bf504be6">
+                    <parameterSubstitution xmi:id="5cd29613-018d-54c6-962a-c1eba3b50302" formal="a2ec7354-b2b1-5282-be4b-b2de980541d6" actual="cf46257a-7ea1-5df4-b37c-0e937a37f0ac"/>
+                  </templateBinding>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="9a262860-7eb2-51b3-b92c-8f1a269dddb7" name="ExcludedBoundPOJO">
+                  <ownedComment xmi:id="d4e3fa5a-22af-5670-badd-9abbc9ea83c0" body="Expected: no message, 9225 excluded in the pom." annotatedElement="9a262860-7eb2-51b3-b92c-8f1a269dddb7"/>
+                  <templateBinding xmi:id="891026bb-241c-5607-b315-2959a80f9dda" signature="5b9c1c9e-6bd4-5b51-aedc-19b8bf504be6">
+                    <parameterSubstitution xmi:id="a0dccd2d-f33f-5691-8ee1-03432d614be5" formal="a2ec7354-b2b1-5282-be4b-b2de980541d6" actual="cf46257a-7ea1-5df4-b37c-0e937a37f0ac"/>
+                  </templateBinding>
+                </packagedElement>
+              </packagedElement>
               <packagedElement xmi:type="uml:Package" xmi:id="d990f1a0-5afa-5c2a-ab0a-bc2919c12266" name="inheritance">
                 <ownedComment xmi:id="229a97b4-1e95-5c23-8652-ed06479976c1" body="Test cases for multiple inheritance." annotatedElement="d990f1a0-5afa-5c2a-ab0a-bc2919c12266"/>
                 <packagedElement xmi:type="uml:Class" xmi:id="a37fac1f-f438-5121-901c-12a646dcdb9e" name="ServiceObjectParentA">
@@ -178,4 +235,13 @@
   <JMM:ServiceObject xmi:id="e228127e-236f-52bc-a738-c61810e662d0" base_Class="2ec0c4d9-7ce5-5202-85bf-e2918d808e51"/>
   <JMM:ServiceObject xmi:id="38e7c19c-a709-595d-a2fd-25f1a1657b85" base_Class="b18cff63-1871-5f4f-b677-25bfc679d9c9"/>
   <JMM:ServiceObject xmi:id="f822bdc6-26f0-586e-bd2f-69e2de8422ed" base_Class="c0524717-870e-5180-80e5-56de4530ab91"/>
+  <JMM:POJO xmi:id="f3d1a2cc-acfc-5db8-9cef-f34ccb8535e4" base_Class="cf46257a-7ea1-5df4-b37c-0e937a37f0ac"/>
+  <JMM:POJO xmi:id="0529a4e5-d15b-5840-9e1e-d1b6df8b59df" base_Class="611b20f6-451d-5142-9b01-c82cae7c4bdf"/>
+  <JMM:OpenAPIType xmi:id="1ea9a374-e542-534a-b7f3-d1fe45969a27" base_Class="af508375-11ae-548c-9d04-dca7eee81e16"/>
+  <JMM:POJO xmi:id="ef1c0474-c401-5f6d-b8ab-60f8fcd47dca" base_Class="3a643716-36c3-54f7-8ed3-f10d143ddba7"/>
+  <JMM:ServiceObject xmi:id="96051b01-1980-5069-847c-73a736809105" base_Class="092b6a8a-df99-5ade-aff2-6736a2660441"/>
+  <JMM:OpenAPIType xmi:id="31cefc25-ae6d-596a-85c3-58e391cb7219" base_Class="092b6a8a-df99-5ade-aff2-6736a2660441"/>
+  <JMM:DomainObject xmi:id="8ead447d-37cb-558f-8837-80c62e79eded" base_Class="7a5369ae-7821-59e2-96af-fe4a5fbf6031"/>
+  <JMM:OpenAPIDataType xmi:id="60767c9d-389d-594a-b3e4-14020dea78c0" base_Class="786a5016-0123-5cb8-9e6d-8a2f82ef7752"/>
+  <JMM:POJO xmi:id="9b96f674-8c8b-5a7a-ac98-aa2fdef783c2" base_Class="9a262860-7eb2-51b3-b92c-8f1a269dddb7"/>
 </xmi:XMI>

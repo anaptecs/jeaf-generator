@@ -61,6 +61,10 @@
 							<modelElementName>com.anaptecs.jeaf.junit.checks.inheritance.ExcludedServiceObjectChild</modelElementName>
 							<excludedChecks>9193</excludedChecks>
 						</nonMandatoryCheckExclusion>
+						<nonMandatoryCheckExclusion>
+							<modelElementName>com.anaptecs.jeaf.junit.checks.templatebinding.ExcludedBoundPOJO</modelElementName>
+							<excludedChecks>9225</excludedChecks>
+						</nonMandatoryCheckExclusion>
 					</nonMandatoryCheckExclusions>
 
 					<!-- The model contains errors on purpose, only the checks are of interest. -->
