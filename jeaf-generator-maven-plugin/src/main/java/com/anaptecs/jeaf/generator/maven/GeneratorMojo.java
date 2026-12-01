@@ -1181,7 +1181,8 @@ public class GeneratorMojo extends AbstractMojo {
    * Parameter can be used to define a default path for the location of OpenAPI specification in case that they are
    * referenced from another OpenAPI spec. Settings this parameter is equivalent to setting
    * <code>OpenAPISpecReference.location</code>. Default location will only be used in case that nothing is defined in
-   * the UML model explicitly.
+   * the UML model explicitly. The location is put in front of the file name of the referenced spec, a missing
+   * <code>/</code> at its end is added (e.g. <code>../shared-specs</code> becomes <code>../shared-specs/</code>).
    */
   @Parameter(required = false)
   private String openAPISpecReferenceDefaultLocation = "";
