@@ -171,4 +171,13 @@ cached List[uml::Classifier] getDeprecatedParents(uml::Class class):
 
 cached String getQuotedDeprecatedParentNames(uml::Class class):
 	class.getDeprecatedParents().collect(e|"'" + e.qualifiedName() + "'").toString(", ");
+
+
+// «Alias» is only evaluated for these kinds of elements.
+cached boolean isSupportedAliasElement(uml::Element element):
+	{"Class", "Property", "Enumeration", "EnumerationLiteral", "Operation", "Parameter"}.exists(e|element.isInstanceOfMetaclass("org.eclipse.uml2.uml." + e));
+
+
+cached String getMetaclassName(uml::Element element):
+	JAVA com.anaptecs.jeaf.fwk.generator.util.TypeChecks.getMetaclassName(org.eclipse.uml2.uml.Element);
  

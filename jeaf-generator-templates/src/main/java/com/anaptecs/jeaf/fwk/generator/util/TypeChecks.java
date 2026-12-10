@@ -13,4 +13,9 @@ public class TypeChecks {
       throw new IllegalArgumentException(e.getMessage(), e);
     }
   }
+
+  // Name of the UML metaclass of the element, e.g. "Association".
+  public static String getMetaclassName( Element pElement ) {
+    return pElement.eClass().getName();
+  }
 }
