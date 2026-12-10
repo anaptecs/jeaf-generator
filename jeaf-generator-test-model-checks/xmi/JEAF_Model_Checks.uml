@@ -146,6 +146,33 @@
                   <generalization xmi:id="0c942462-3489-57bd-af63-43049efa5f14" isSubstitutable="true" general="34cb1452-1ad0-504b-826b-d3662a11ebab"/>
                 </packagedElement>
               </packagedElement>
+              <packagedElement xmi:type="uml:Package" xmi:id="8114a123-60f4-58a4-be38-00242d8cfd3e" name="alias">
+                <ownedComment xmi:id="403638a4-03d1-5c52-9a2f-13ffc5b2f472" body="Test cases for «Alias»." annotatedElement="8114a123-60f4-58a4-be38-00242d8cfd3e"/>
+                <packagedElement xmi:type="uml:Class" xmi:id="cc15c24f-6ff1-51c8-b7e9-e3ae9e48774c" name="Customer">
+                  <ownedComment xmi:id="d0e2cd15-2fc6-5f29-bfd0-5425b457bf87" body="Expected: no message (class, property, operation and parameter with «Alias»)." annotatedElement="cc15c24f-6ff1-51c8-b7e9-e3ae9e48774c"/>
+                  <ownedAttribute xmi:id="01c66f1d-6489-51d1-897d-bb9d819fd763" name="name" visibility="private"><ownedComment xmi:id="f67492df-f9f6-5097-a095-3bc95f9ef9fa" body="Property with «Alias»." annotatedElement="01c66f1d-6489-51d1-897d-bb9d819fd763"/><type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/></ownedAttribute>
+                  <ownedOperation xmi:id="529e7115-2e94-5019-82c3-bf35770b82db" name="rename" visibility="public">
+                    <ownedComment xmi:id="03944672-17a0-520e-a24c-a922963b64da" body="Operation with «Alias»." annotatedElement="529e7115-2e94-5019-82c3-bf35770b82db"/>
+                    <ownedParameter xmi:id="04588e1c-f883-52c9-bfa2-f3d603df1b0a" name="pName"><ownedComment xmi:id="d2b7bf2f-84a3-5782-8b36-6c3b3fa7bb85" body="Parameter with «Alias»." annotatedElement="04588e1c-f883-52c9-bfa2-f3d603df1b0a"/><type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/></ownedParameter>
+                    <ownedParameter xmi:id="5c1fdc3f-f406-5c07-bf4e-dbb6296c51c6" name="" direction="return"><type xmi:type="uml:PrimitiveType" href="pathmap://UML_LIBRARIES/UMLPrimitiveTypes.library.uml#String"/></ownedParameter>
+                  </ownedOperation>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Class" xmi:id="1469c179-bfe8-5bf9-8bf4-b64bb447998b" name="Order">
+                  <ownedComment xmi:id="4bce107c-e355-513c-8539-b5bd52d247f5" body="Class with association to Customer." annotatedElement="1469c179-bfe8-5bf9-8bf4-b64bb447998b"/>
+                  <ownedAttribute xmi:id="99178992-8196-578b-9911-b969b6558db1" name="customer" visibility="private" type="cc15c24f-6ff1-51c8-b7e9-e3ae9e48774c" association="de9d3461-7e2b-5edf-9703-c028db0530a7"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Association" xmi:id="de9d3461-7e2b-5edf-9703-c028db0530a7" name="" memberEnd="99178992-8196-578b-9911-b969b6558db1 a98cff5d-ae82-5743-a10f-e53a0ebcaf1e">
+                  <ownedComment xmi:id="dc9fdf4e-33d9-5f53-bef9-b4cfdc3ef9cd" body="Expected: 9228 (Association)." annotatedElement="de9d3461-7e2b-5edf-9703-c028db0530a7"/>
+                  <ownedEnd xmi:id="a98cff5d-ae82-5743-a10f-e53a0ebcaf1e" name="" visibility="private" type="1469c179-bfe8-5bf9-8bf4-b64bb447998b" association="de9d3461-7e2b-5edf-9703-c028db0530a7"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Enumeration" xmi:id="b8e95ec2-ebbc-5374-bdc7-2a880ebee472" name="Status">
+                  <ownedComment xmi:id="5c2f65ac-da0f-5da1-ba6f-5e2c1be8002b" body="Expected: no message (enumeration and literal with «Alias»)." annotatedElement="b8e95ec2-ebbc-5374-bdc7-2a880ebee472"/>
+                  <ownedLiteral xmi:id="9ad303b7-0458-5c9e-b794-2b4c0a782def" name="ACTIVE" classifier="b8e95ec2-ebbc-5374-bdc7-2a880ebee472"><ownedComment xmi:id="fa1ebcbf-a11e-5349-aa39-fbcd9656d55a" body="Literal with «Alias»." annotatedElement="9ad303b7-0458-5c9e-b794-2b4c0a782def"/></ownedLiteral>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Interface" xmi:id="fcfb559b-881b-52f2-853f-0c6b035933ac" name="CustomerService">
+                  <ownedComment xmi:id="0fbc1d7c-089d-56a1-9efc-2056e6dd391c" body="Expected: 9228 (Interface)." annotatedElement="fcfb559b-881b-52f2-853f-0c6b035933ac"/>
+                </packagedElement>
+              </packagedElement>
               <packagedElement xmi:type="uml:Package" xmi:id="d990f1a0-5afa-5c2a-ab0a-bc2919c12266" name="inheritance">
                 <ownedComment xmi:id="229a97b4-1e95-5c23-8652-ed06479976c1" body="Test cases for multiple inheritance." annotatedElement="d990f1a0-5afa-5c2a-ab0a-bc2919c12266"/>
                 <packagedElement xmi:type="uml:Class" xmi:id="a37fac1f-f438-5121-901c-12a646dcdb9e" name="ServiceObjectParentA">
@@ -297,4 +324,30 @@
   <JMM:POJO xmi:id="ae2cb6b6-1e2b-50ea-80d9-4084cfb924f5" base_Class="c4fa34c1-6845-545e-ad9c-13032e3ca4df"/>
   <JMM:POJO xmi:id="695a90a7-864c-5c49-8ebe-b06c821d1059" base_Class="39948b21-3dca-551d-9265-5341037fc4e4"/>
   <JMM:JEAFDeprecated xmi:id="20e76e5c-78cb-5c2a-b4de-9362cedac5bb" base_Element="39948b21-3dca-551d-9265-5341037fc4e4" description="Replaced by a newer version." since="1.0" removedWith="2.0"/>
+  <JMM:Alias xmi:id="d5273cf6-878b-5e91-bac1-026ae2636add" base_NamedElement="cc15c24f-6ff1-51c8-b7e9-e3ae9e48774c">
+    <alternateNames>Kunde</alternateNames>
+  </JMM:Alias>
+  <JMM:Alias xmi:id="756d7375-b4c8-5e52-857b-3e2b08330030" base_NamedElement="01c66f1d-6489-51d1-897d-bb9d819fd763">
+    <alternateNames>Name</alternateNames>
+  </JMM:Alias>
+  <JMM:Alias xmi:id="b524d154-f126-54c2-b7e8-5578007540c3" base_NamedElement="529e7115-2e94-5019-82c3-bf35770b82db">
+    <alternateNames>Umbenennen</alternateNames>
+  </JMM:Alias>
+  <JMM:Alias xmi:id="16e6d860-16c4-5932-91f8-eb32810ffb5f" base_NamedElement="04588e1c-f883-52c9-bfa2-f3d603df1b0a">
+    <alternateNames>NeuerName</alternateNames>
+  </JMM:Alias>
+  <JMM:Alias xmi:id="b3234a30-a87e-5df3-a4e3-3121f735ae73" base_NamedElement="de9d3461-7e2b-5edf-9703-c028db0530a7">
+    <alternateNames>Bestellung</alternateNames>
+  </JMM:Alias>
+  <JMM:Alias xmi:id="5031bb6c-2dfc-584b-9be8-9bada6d05be4" base_NamedElement="b8e95ec2-ebbc-5374-bdc7-2a880ebee472">
+    <alternateNames>Status</alternateNames>
+  </JMM:Alias>
+  <JMM:Alias xmi:id="dc014895-fd31-5baf-8bab-993c30e1595b" base_NamedElement="9ad303b7-0458-5c9e-b794-2b4c0a782def">
+    <alternateNames>Aktiv</alternateNames>
+  </JMM:Alias>
+  <JMM:Alias xmi:id="8e239c71-2859-529f-9fef-831850e56eb4" base_NamedElement="fcfb559b-881b-52f2-853f-0c6b035933ac">
+    <alternateNames>KundenService</alternateNames>
+  </JMM:Alias>
+  <JMM:POJO xmi:id="5ba7e5a7-a43d-5fdd-bcd5-8ed2d038caa8" base_Class="cc15c24f-6ff1-51c8-b7e9-e3ae9e48774c"/>
+  <JMM:POJO xmi:id="360fa87e-bfc7-5a1d-9392-e036d3a68239" base_Class="1469c179-bfe8-5bf9-8bf4-b64bb447998b"/>
 </xmi:XMI>

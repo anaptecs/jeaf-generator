@@ -870,6 +870,14 @@ public final class ErrorCodes {
    * deprecation warnings of the Java compiler. Elements of a deprecated class or operation count as deprecated.
    */
   public static final ErrorCode USES_DEPRECATED_ELEMENT;
+
+  /**
+   * «Alias» defines alternate names that are used in reports, Javadoc and OpenAPI specifications. JEAF Generator only
+   * uses them for classes, properties, enumerations, enumeration literals, operations and parameters. On other
+   * elements, e.g. associations, the alias has no effect. For associations it can be applied to the association ends
+   * instead.
+   */
+  public static final ErrorCode ALIAS_NOT_SUPPORTED_FOR_ELEMENT;
   /**
    * Static initializer contains initialization for all generated constants.
    */
@@ -1020,6 +1028,7 @@ public final class ErrorCodes {
     TEMPLATE_BINDING_WITH_JAVA_CLASS_STEREOTYPE = lRepository.getErrorCode(9225);
     TEMPLATE_BINDING_FOR_OPENAPI_DATA_TYPE = lRepository.getErrorCode(9226);
     USES_DEPRECATED_ELEMENT = lRepository.getErrorCode(9227);
+    ALIAS_NOT_SUPPORTED_FOR_ELEMENT = lRepository.getErrorCode(9228);
     // Handle all localized strings.
   }
 

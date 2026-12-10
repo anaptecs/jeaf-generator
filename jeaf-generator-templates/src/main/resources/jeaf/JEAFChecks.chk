@@ -87,6 +87,9 @@ context Class if this.getNearestPackage().runChecks() && ignore() == false && te
 context Class if this.getNearestPackage().runChecks() && ignore() == false && templateBinding.size == 1 ERROR this.getErrorMessage("9178", {this.getNearestPackage().qualifiedName() + "." + this.name}): templateBinding.parameterSubstitution.size > 0;
 context Class if this.getNearestPackage().runChecks() && ignore() == false && allowTypeWildcardsForGenerics() == false && templateBinding.size == 1 ERROR this.getErrorMessage("9178", {this.getNearestPackage().qualifiedName() + "." + this.name}): templateBinding.parameterSubstitution.select(e|e.actual == null).size == 0;
 
+// «Alias» is only evaluated for some kinds of elements.
+context Alias if this.getNearestPackage().runChecks() && ignore() == false && this.isNonMandatoryCheckActive("9228") ERROR this.getErrorMessage("9228", {this.getMetaclassName()}): this.isSupportedAliasElement();
+
 // References from elements that are not deprecated (also not via their owners) to deprecated elements.
 context Property if this.getNearestPackage().runChecks() && ignore() == false && this.isPropertyWithDeprecatedType() && this.isNonMandatoryCheckActive("9227") WARNING this.getWarningMessage("9227", {this.getElementNameForMessage(), "type", this.getQuotedTypeName()}): this.isDeprecatedIncludingOwners();
 context Parameter if this.getNearestPackage().runChecks() && ignore() == false && this.isParameterWithDeprecatedType() && this.isNonMandatoryCheckActive("9227") WARNING this.getWarningMessage("9227", {this.getElementNameForMessage(), "type", this.getQuotedTypeName()}): this.isDeprecatedIncludingOwners();
