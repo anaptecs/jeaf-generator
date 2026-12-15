@@ -31,7 +31,7 @@
     «IF this.isDefaultOperation() && this.isCustomDefaultImplementationType() == false»
         «LET this.asDefaultOperation().operationType AS operationType»
 	        {
-	        «IF operationType.name == "THROW_NOT_YET_IMPLMENTED_EXCEPTION"»
+	        «IF operationType.name.isThrowNotYetImplemented()»
 	           throw new NotYetImplementedException("«this.name»('...') is not yet implemented.");
 	        «ELSEIF operationType.name == "DO_NOTHING"»
 	           «IF getReturnTypeName() != "void"»

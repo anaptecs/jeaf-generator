@@ -12,8 +12,12 @@ cached String getParameterTypes(uml::Operation operation):
     
 cached boolean throwsNotYetImplementedException(uml::Operation operation):
     if operation.isDefaultOperation()
-    then operation.asDefaultOperation().operationType.name == "THROW_NOT_YET_IMPLMENTED_EXCEPTION"
+    then operation.asDefaultOperation().operationType.name.isThrowNotYetImplemented()
     else false;
+
+// Older JMM versions spell the literal THROW_NOT_YET_IMPLMENTED_EXCEPTION.
+cached boolean isThrowNotYetImplemented(String literal):
+    literal == "THROW_NOT_YET_IMPLEMENTED_EXCEPTION" || literal == "THROW_NOT_YET_IMPLMENTED_EXCEPTION";
     
 cached boolean isCustomDefaultImplementationType(uml::Operation operation):
 	if operation.isDefaultOperation()
