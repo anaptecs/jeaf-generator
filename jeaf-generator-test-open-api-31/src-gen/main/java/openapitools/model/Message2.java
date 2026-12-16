@@ -27,47 +27,77 @@ import openapitools.JSON;
 
 
 /**
- * MyBusinessObject
+ * Message2
  */
 @JsonPropertyOrder({
-  MyBusinessObject.JSON_PROPERTY_MY_BUSINESS_ATTRIBUTE
+  Message2.JSON_PROPERTY_TEXT,
+  Message2.JSON_PROPERTY_NEW_PROPERTY
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
-public class MyBusinessObject {
-  public static final String JSON_PROPERTY_MY_BUSINESS_ATTRIBUTE = "myBusinessAttribute";
+public class Message2 {
+  public static final String JSON_PROPERTY_TEXT = "text";
   @javax.annotation.Nonnull
-  private Integer myBusinessAttribute;
+  private String text;
 
-  public MyBusinessObject() { 
+  public static final String JSON_PROPERTY_NEW_PROPERTY = "newProperty";
+  @javax.annotation.Nonnull
+  private Integer newProperty;
+
+  public Message2() { 
   }
 
-  public MyBusinessObject myBusinessAttribute(@javax.annotation.Nonnull Integer myBusinessAttribute) {
-    this.myBusinessAttribute = myBusinessAttribute;
+  public Message2 text(@javax.annotation.Nonnull String text) {
+    this.text = text;
     return this;
   }
 
   /**
-   * Get myBusinessAttribute
-   * @return myBusinessAttribute
+   * Get text
+   * @return text
    */
   @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_MY_BUSINESS_ATTRIBUTE, required = true)
+  @JsonProperty(value = JSON_PROPERTY_TEXT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public Integer getMyBusinessAttribute() {
-    return myBusinessAttribute;
+  public String getText() {
+    return text;
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_MY_BUSINESS_ATTRIBUTE, required = true)
+  @JsonProperty(value = JSON_PROPERTY_TEXT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setMyBusinessAttribute(@javax.annotation.Nonnull Integer myBusinessAttribute) {
-    this.myBusinessAttribute = myBusinessAttribute;
+  public void setText(@javax.annotation.Nonnull String text) {
+    this.text = text;
+  }
+
+
+  public Message2 newProperty(@javax.annotation.Nonnull Integer newProperty) {
+    this.newProperty = newProperty;
+    return this;
+  }
+
+  /**
+   * Get newProperty
+   * @return newProperty
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_NEW_PROPERTY, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Integer getNewProperty() {
+    return newProperty;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_NEW_PROPERTY, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setNewProperty(@javax.annotation.Nonnull Integer newProperty) {
+    this.newProperty = newProperty;
   }
 
 
   /**
-   * Return true if this MyBusinessObject object is equal to o.
+   * Return true if this Message2 object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -77,20 +107,22 @@ public class MyBusinessObject {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    MyBusinessObject myBusinessObject = (MyBusinessObject) o;
-    return Objects.equals(this.myBusinessAttribute, myBusinessObject.myBusinessAttribute);
+    Message2 message2 = (Message2) o;
+    return Objects.equals(this.text, message2.text) &&
+        Objects.equals(this.newProperty, message2.newProperty);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(myBusinessAttribute);
+    return Objects.hash(text, newProperty);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class MyBusinessObject {\n");
-    sb.append("    myBusinessAttribute: ").append(toIndentedString(myBusinessAttribute)).append("\n");
+    sb.append("class Message2 {\n");
+    sb.append("    text: ").append(toIndentedString(text)).append("\n");
+    sb.append("    newProperty: ").append(toIndentedString(newProperty)).append("\n");
     sb.append("}");
     return sb.toString();
   }

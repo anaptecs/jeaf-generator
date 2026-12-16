@@ -173,6 +173,25 @@
                   <ownedComment xmi:id="0fbc1d7c-089d-56a1-9efc-2056e6dd391c" body="Expected: 9228 (Interface)." annotatedElement="fcfb559b-881b-52f2-853f-0c6b035933ac"/>
                 </packagedElement>
               </packagedElement>
+              <packagedElement xmi:type="uml:Package" xmi:id="502e4f4b-bd0d-5dd5-8613-3541e9255b06" name="enumerations">
+                <ownedComment xmi:id="67de1e3c-d2fc-5fb5-b19b-05a660bbff5e" body="Test cases for enumerations without literals." annotatedElement="502e4f4b-bd0d-5dd5-8613-3541e9255b06"/>
+                <packagedElement xmi:type="uml:Enumeration" xmi:id="1b8f61db-184d-5a67-97bc-139e9e1ae75d" name="EmptyEnum">
+                  <ownedComment xmi:id="8986efb6-8b12-52e3-a2e2-549d6c2089e0" body="Expected: 9229 («OpenAPIEnumeration» without literals)." annotatedElement="1b8f61db-184d-5a67-97bc-139e9e1ae75d"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Enumeration" xmi:id="abffb5a7-ba58-575b-89bd-a6f909d856a9" name="FilledEnum">
+                  <ownedComment xmi:id="9b54dd57-9be8-50cc-9dc1-3328cbdce535" body="Expected: no message." annotatedElement="abffb5a7-ba58-575b-89bd-a6f909d856a9"/>
+                  <ownedLiteral xmi:id="f849ed1b-a57a-588b-b79d-e8e57357b1d8" name="VALUE" classifier="abffb5a7-ba58-575b-89bd-a6f909d856a9"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Enumeration" xmi:id="448e8b86-904b-5bd7-9c4c-1d6922d81c69" name="PlainEmptyEnum">
+                  <ownedComment xmi:id="a895e353-b94f-5014-9732-c79d3fe07397" body="Expected: no message (enumeration without stereotype, no code is generated)." annotatedElement="448e8b86-904b-5bd7-9c4c-1d6922d81c69"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Enumeration" xmi:id="f6d0326f-bb58-5aa8-8f5f-8d57b995c81f" name="JavaDynamicEnum">
+                  <ownedComment xmi:id="ce77aed5-d499-563a-aec8-fb5b9681a15a" body="Expected: no message («JEAFEnumeration» with hasDynamicLiterals)." annotatedElement="f6d0326f-bb58-5aa8-8f5f-8d57b995c81f"/>
+                </packagedElement>
+                <packagedElement xmi:type="uml:Enumeration" xmi:id="33028fff-4a72-59cd-933e-6a414eb6e91a" name="OpenAPIDynamicEnum">
+                  <ownedComment xmi:id="6e8d8b6f-fb70-5ac8-9695-7b57a88b23c3" body="Expected: 9229 («OpenAPIEnumeration» with hasDynamicLiterals, but the extension point returns no literals)." annotatedElement="33028fff-4a72-59cd-933e-6a414eb6e91a"/>
+                </packagedElement>
+              </packagedElement>
               <packagedElement xmi:type="uml:Package" xmi:id="d990f1a0-5afa-5c2a-ab0a-bc2919c12266" name="inheritance">
                 <ownedComment xmi:id="229a97b4-1e95-5c23-8652-ed06479976c1" body="Test cases for multiple inheritance." annotatedElement="d990f1a0-5afa-5c2a-ab0a-bc2919c12266"/>
                 <packagedElement xmi:type="uml:Class" xmi:id="a37fac1f-f438-5121-901c-12a646dcdb9e" name="ServiceObjectParentA">
@@ -350,4 +369,8 @@
   </JMM:Alias>
   <JMM:POJO xmi:id="5ba7e5a7-a43d-5fdd-bcd5-8ed2d038caa8" base_Class="cc15c24f-6ff1-51c8-b7e9-e3ae9e48774c"/>
   <JMM:POJO xmi:id="360fa87e-bfc7-5a1d-9392-e036d3a68239" base_Class="1469c179-bfe8-5bf9-8bf4-b64bb447998b"/>
+  <JMM:OpenAPIEnumeration xmi:id="03d9cda7-53b8-55d7-aa6e-3d9327efd054" base_Enumeration="1b8f61db-184d-5a67-97bc-139e9e1ae75d"/>
+  <JMM:OpenAPIEnumeration xmi:id="3aab5ee7-f1f3-54e3-bdf9-a8b8a75a736b" base_Enumeration="abffb5a7-ba58-575b-89bd-a6f909d856a9"/>
+  <JMM:JEAFEnumeration xmi:id="72426148-3626-5ec3-9311-1e6d72b34cec" base_Enumeration="f6d0326f-bb58-5aa8-8f5f-8d57b995c81f" hasDynamicLiterals="true"/>
+  <JMM:OpenAPIEnumeration xmi:id="00fd716c-797e-545f-bb59-bd07ffe03279" base_Enumeration="33028fff-4a72-59cd-933e-6a414eb6e91a" hasDynamicLiterals="true"/>
 </xmi:XMI>

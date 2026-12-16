@@ -81,6 +81,18 @@
 						<package>mymetamodel</package>
 					</packages>
 
+					<!-- Enumerations without literals are part of the test model on purpose (9229). -->
+					<nonMandatoryCheckExclusions>
+						<nonMandatoryCheckExclusion>
+							<modelElementName>com.anaptecs.jeaf.junit.pojo.EmptyEnum</modelElementName>
+							<excludedChecks>9229</excludedChecks>
+						</nonMandatoryCheckExclusion>
+						<nonMandatoryCheckExclusion>
+							<modelElementName>com.anaptecs.jeaf.junit.pojo.EmptyExentibleEnum</modelElementName>
+							<excludedChecks>9229</excludedChecks>
+						</nonMandatoryCheckExclusion>
+					</nonMandatoryCheckExclusions>
+
 					<!-- Define what should be generated. By default nothing is generated. -->
 					<generateComponentRuntimeClasses>true</generateComponentRuntimeClasses>
 					<generateGlobalParts>true</generateGlobalParts>

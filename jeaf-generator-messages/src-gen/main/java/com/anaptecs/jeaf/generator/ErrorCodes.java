@@ -878,6 +878,12 @@ public final class ErrorCodes {
    * instead.
    */
   public static final ErrorCode ALIAS_NOT_SUPPORTED_FOR_ELEMENT;
+
+  /**
+   * An enumeration without literals makes no sense, neither in Java nor in OpenAPI, where an empty enum is even
+   * invalid. Literals are either defined in the model or, with tag hasDynamicLiterals, provided by an extension point.
+   */
+  public static final ErrorCode ENUMERATION_WITHOUT_LITERALS;
   /**
    * Static initializer contains initialization for all generated constants.
    */
@@ -1029,6 +1035,7 @@ public final class ErrorCodes {
     TEMPLATE_BINDING_FOR_OPENAPI_DATA_TYPE = lRepository.getErrorCode(9226);
     USES_DEPRECATED_ELEMENT = lRepository.getErrorCode(9227);
     ALIAS_NOT_SUPPORTED_FOR_ELEMENT = lRepository.getErrorCode(9228);
+    ENUMERATION_WITHOUT_LITERALS = lRepository.getErrorCode(9229);
     // Handle all localized strings.
   }
 

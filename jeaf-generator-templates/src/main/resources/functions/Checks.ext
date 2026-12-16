@@ -8,6 +8,9 @@ extension functions::NamedElement;
 extension functions::Parameter;
 extension functions::Operation;
 extension functions::Validation;
+extension functions::JEAFEnumeration;
+extension functions::OpenAPIEnumeration;
+extension jeafgenerator::api::OpenAPIEnumExtensionPoint;
 
 
 cached boolean runNonMandatoryChecks(uml::NamedElement element):
@@ -180,4 +183,17 @@ cached boolean isSupportedAliasElement(uml::Element element):
 
 cached String getMetaclassName(uml::Element element):
 	JAVA com.anaptecs.jeaf.fwk.generator.util.TypeChecks.getMetaclassName(org.eclipse.uml2.uml.Element);
+
+
+// Dynamic literals of «OpenAPIEnumeration» come from the extension point. Dynamic literals of «JEAFEnumeration» are
+// added by a template and can't be evaluated here, so the tag is sufficient.
+// Only enumerations for which Java or OpenAPI code is generated.
+cached boolean isGeneratedEnumeration(uml::Enumeration enumeration):
+	enumeration.isJEAFEnumeration() || enumeration.isOpenAPIEnumeration();
+
+
+cached boolean hasLiterals(uml::Enumeration enumeration):
+	enumeration.ownedLiteral.isEmpty == false
+	|| (enumeration.isOpenAPIEnumeration() && ((JMM::OpenAPIEnumeration) enumeration).hasDynamicLiterals && ((JMM::OpenAPIEnumeration) enumeration).getDynamicLiteralNames().isEmpty == false)
+	|| (enumeration.isJEAFEnumeration() && ((JMM::JEAFEnumeration) enumeration).hasDynamicLiterals);
  

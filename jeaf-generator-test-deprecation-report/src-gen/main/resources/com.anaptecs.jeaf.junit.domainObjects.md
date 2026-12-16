@@ -3,6 +3,23 @@
 **Types / Enumerations:**
 [TOC levels=2]
 
+<br>
+
+# Types
+## YetAnotherPOJO
+
+
+
+<br>
+
+**Properties / Associations**
+
+| Name |  Legacy Name | Description |
+|------| ----------------------|-------------|
+
+<br>
+
+
 
 
 <br>

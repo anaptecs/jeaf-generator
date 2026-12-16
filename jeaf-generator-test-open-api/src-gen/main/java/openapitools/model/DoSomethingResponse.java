@@ -24,8 +24,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import openapitools.model.Message;
-import openapitools.model.MyBusinessObject;
+import openapitools.model.Message2;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import openapitools.JSON;
 
@@ -42,25 +41,25 @@ import openapitools.JSON;
 public class DoSomethingResponse {
   public static final String JSON_PROPERTY_ERRORS = "errors";
   @javax.annotation.Nullable
-  private List<Message> errors = new ArrayList<>();
+  private List<Message2> errors = new ArrayList<>();
 
   public static final String JSON_PROPERTY_WARNINGS = "warnings";
   @javax.annotation.Nullable
-  private List<Message> warnings = new ArrayList<>();
+  private List<Message2> warnings = new ArrayList<>();
 
   public static final String JSON_PROPERTY_VALUE = "value";
   @javax.annotation.Nonnull
-  private MyBusinessObject value;
+  private Object value;
 
   public DoSomethingResponse() { 
   }
 
-  public DoSomethingResponse errors(@javax.annotation.Nullable List<Message> errors) {
+  public DoSomethingResponse errors(@javax.annotation.Nullable List<Message2> errors) {
     this.errors = errors;
     return this;
   }
 
-  public DoSomethingResponse addErrorsItem(Message errorsItem) {
+  public DoSomethingResponse addErrorsItem(Message2 errorsItem) {
     if (this.errors == null) {
       this.errors = new ArrayList<>();
     }
@@ -76,24 +75,24 @@ public class DoSomethingResponse {
   @JsonProperty(value = JSON_PROPERTY_ERRORS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public List<Message> getErrors() {
+  public List<Message2> getErrors() {
     return errors;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_ERRORS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setErrors(@javax.annotation.Nullable List<Message> errors) {
+  public void setErrors(@javax.annotation.Nullable List<Message2> errors) {
     this.errors = errors;
   }
 
 
-  public DoSomethingResponse warnings(@javax.annotation.Nullable List<Message> warnings) {
+  public DoSomethingResponse warnings(@javax.annotation.Nullable List<Message2> warnings) {
     this.warnings = warnings;
     return this;
   }
 
-  public DoSomethingResponse addWarningsItem(Message warningsItem) {
+  public DoSomethingResponse addWarningsItem(Message2 warningsItem) {
     if (this.warnings == null) {
       this.warnings = new ArrayList<>();
     }
@@ -109,19 +108,19 @@ public class DoSomethingResponse {
   @JsonProperty(value = JSON_PROPERTY_WARNINGS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public List<Message> getWarnings() {
+  public List<Message2> getWarnings() {
     return warnings;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_WARNINGS, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setWarnings(@javax.annotation.Nullable List<Message> warnings) {
+  public void setWarnings(@javax.annotation.Nullable List<Message2> warnings) {
     this.warnings = warnings;
   }
 
 
-  public DoSomethingResponse value(@javax.annotation.Nonnull MyBusinessObject value) {
+  public DoSomethingResponse value(@javax.annotation.Nonnull Object value) {
     this.value = value;
     return this;
   }
@@ -134,14 +133,14 @@ public class DoSomethingResponse {
   @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public MyBusinessObject getValue() {
+  public Object getValue() {
     return value;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setValue(@javax.annotation.Nonnull MyBusinessObject value) {
+  public void setValue(@javax.annotation.Nonnull Object value) {
     this.value = value;
   }
 

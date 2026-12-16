@@ -22,7 +22,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
-import openapitools.model.Message;
+import openapitools.model.Message2;
 import openapitools.model.TemplateEnumTest;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import openapitools.JSON;
@@ -40,7 +40,7 @@ import openapitools.JSON;
 public class MultiTemplateClassImpl {
   public static final String JSON_PROPERTY_OBJECT = "object";
   @javax.annotation.Nonnull
-  private Message _object;
+  private Message2 _object;
 
   public static final String JSON_PROPERTY_PREVIOUS_STATE = "previousState";
   @javax.annotation.Nullable
@@ -53,7 +53,7 @@ public class MultiTemplateClassImpl {
   public MultiTemplateClassImpl() { 
   }
 
-  public MultiTemplateClassImpl _object(@javax.annotation.Nonnull Message _object) {
+  public MultiTemplateClassImpl _object(@javax.annotation.Nonnull Message2 _object) {
     this._object = _object;
     return this;
   }
@@ -66,14 +66,14 @@ public class MultiTemplateClassImpl {
   @JsonProperty(value = JSON_PROPERTY_OBJECT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public Message getObject() {
+  public Message2 getObject() {
     return _object;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_OBJECT, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setObject(@javax.annotation.Nonnull Message _object) {
+  public void setObject(@javax.annotation.Nonnull Message2 _object) {
     this._object = _object;
   }
 

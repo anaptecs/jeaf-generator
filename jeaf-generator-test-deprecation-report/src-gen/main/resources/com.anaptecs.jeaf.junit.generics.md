@@ -33,13 +33,13 @@ Just a generic type.
 
 | Name |  Legacy Name | Description |
 |------| ----------------------|-------------|
-| **`errors`** : [`Message`](#message)   `[0..*]`<br> |  |  |
-| **`warnings`** : [`Message`](#message)   `[0..*]`<br> |  |  |
+| **`errors`** : [`Message2`](#message2)   `[0..*]`<br> |  |  |
+| **`warnings`** : [`Message2`](#message2)   `[0..*]`<br> |  |  |
 | **`value`** : [`T`](#t)   `[1..1]`<br> |  |  |
 
 <br>
 
-## Message
+## Message2
 
 
 
@@ -50,6 +50,7 @@ Just a generic type.
 | Name |  Legacy Name | Description |
 |------| ----------------------|-------------|
 | **`text`** : `String`   `[1..1]`<br> |  |  |
+| **`newProperty`** : `int`   `[1..1]`<br> |  |  |
 
 <br>
 
@@ -70,20 +71,6 @@ Just a generic type.
 <br>
 
 ## MyBusinessObject
-
-
-
-<br>
-
-**Properties / Associations**
-
-| Name |  Legacy Name | Description |
-|------| ----------------------|-------------|
-| **`myBusinessAttribute`** : `int`   `[1..1]`<br> |  |  |
-
-<br>
-
-## YetAnotherPOJO
 
 
 

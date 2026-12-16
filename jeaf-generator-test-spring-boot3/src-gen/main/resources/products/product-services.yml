@@ -3008,6 +3008,12 @@ components:
         sale:
           $ref: '../base/product-base.yml#/components/schemas/Channel'
 
+    # com.anaptecs.spring.service.MyEnum
+    MyEnum:
+      type: string
+      enum:
+        - JUST_A_LITERAL
+
     # com.anaptecs.spring.service.MySortProperty
     MySortProperty:
       type: string
