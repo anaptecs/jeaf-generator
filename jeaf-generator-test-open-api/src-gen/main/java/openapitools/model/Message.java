@@ -27,26 +27,21 @@ import openapitools.JSON;
 
 
 /**
- * Message2
+ * Message
  */
 @JsonPropertyOrder({
-  Message2.JSON_PROPERTY_TEXT,
-  Message2.JSON_PROPERTY_NEW_PROPERTY
+  Message.JSON_PROPERTY_TEXT
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.27.0")
-public class Message2 {
+public class Message {
   public static final String JSON_PROPERTY_TEXT = "text";
   @javax.annotation.Nonnull
   private String text;
 
-  public static final String JSON_PROPERTY_NEW_PROPERTY = "newProperty";
-  @javax.annotation.Nonnull
-  private Integer newProperty;
-
-  public Message2() { 
+  public Message() { 
   }
 
-  public Message2 text(@javax.annotation.Nonnull String text) {
+  public Message text(@javax.annotation.Nonnull String text) {
     this.text = text;
     return this;
   }
@@ -71,33 +66,8 @@ public class Message2 {
   }
 
 
-  public Message2 newProperty(@javax.annotation.Nonnull Integer newProperty) {
-    this.newProperty = newProperty;
-    return this;
-  }
-
   /**
-   * Get newProperty
-   * @return newProperty
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_NEW_PROPERTY, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public Integer getNewProperty() {
-    return newProperty;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_NEW_PROPERTY, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setNewProperty(@javax.annotation.Nonnull Integer newProperty) {
-    this.newProperty = newProperty;
-  }
-
-
-  /**
-   * Return true if this Message2 object is equal to o.
+   * Return true if this Message object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -107,22 +77,20 @@ public class Message2 {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    Message2 message2 = (Message2) o;
-    return Objects.equals(this.text, message2.text) &&
-        Objects.equals(this.newProperty, message2.newProperty);
+    Message message = (Message) o;
+    return Objects.equals(this.text, message.text);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(text, newProperty);
+    return Objects.hash(text);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class Message2 {\n");
+    sb.append("class Message {\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
-    sb.append("    newProperty: ").append(toIndentedString(newProperty)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -190,7 +190,7 @@ MappingParent |   |  |
 MasterClass |   |  |
 MasterClass |   |  |
 Message |   |  |
-Message2 |   |  |
+Message |   |  |
 ModelWrapperArrayServiceObject |   |  |
 ModelWrapperTypeServiceObject |   |  |
 MotorVehicle |   | Removed by its compatibility group. Expected: not part of the specification, including its properties. |
@@ -353,7 +353,6 @@ NewClass |   |  |
 | Type     | Legacy Name | Description  |
 |----------|---------------------|------------|
 VerkehrsmittelTyp |   |  |
-YetAnotherPOJO |   |  |
 
 <br>
 
@@ -363,10 +362,11 @@ YetAnotherPOJO |   |  |
 |----------|---------------------|------------|
 AndOneMorePOJO |   |  |
 GenericResponsePOJO |   | Just a generic type. |
-Message2 |   |  |
+Message |   |  |
 MultiTemplateClass |   |  |
 MyBusinessObject |   |  |
 TemplateEnumTest |   |  |
+YetAnotherPOJO |   |  |
 
 <br>
 

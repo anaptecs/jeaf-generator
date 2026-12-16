@@ -777,11 +777,11 @@ components:
         errors:
           type: array
           items:
-            $ref: '#/components/schemas/Message2'
+            $ref: '#/components/schemas/Message'
         warnings:
           type: array
           items:
-            $ref: '#/components/schemas/Message2'
+            $ref: '#/components/schemas/Message'
         value:
           $ref: '#/components/schemas/MyBusinessObject'
 
@@ -958,20 +958,15 @@ components:
           type: string
           nullable: false
 
-    # com.anaptecs.jeaf.junit.generics.Message2
-    Message2:
+    # com.anaptecs.jeaf.junit.generics.Message
+    Message:
       type: object
       additionalProperties: false
       required:
         - text
-        - newProperty
       properties:
         text:
           type: string
-          nullable: false
-        newProperty:
-          type: integer
-          format: int32
           nullable: false
 
     # com.anaptecs.jeaf.junit.openapi.base.MoneyAmount
@@ -1012,7 +1007,7 @@ components:
         - newState
       properties:
         object:
-          $ref: '#/components/schemas/Message2'
+          $ref: '#/components/schemas/Message'
         previousState:
           $ref: '#/components/schemas/TemplateEnumTest'
         newState:

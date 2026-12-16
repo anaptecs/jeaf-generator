@@ -14,7 +14,7 @@ package com.anaptecs.jeaf.openapi;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.anaptecs.jeaf.openapi.Message2;
+import com.anaptecs.jeaf.openapi.Message;
 import com.anaptecs.jeaf.openapi.MyBusinessObject;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -30,20 +30,20 @@ import java.util.List;
 
 public class DoSomethingResponse {
   @JsonProperty("errors")
-  private List<Message2> errors = null;
+  private List<Message> errors = null;
 
   @JsonProperty("warnings")
-  private List<Message2> warnings = null;
+  private List<Message> warnings = null;
 
   @JsonProperty("value")
   private MyBusinessObject value = null;
 
-  public DoSomethingResponse errors(List<Message2> errors) {
+  public DoSomethingResponse errors(List<Message> errors) {
     this.errors = errors;
     return this;
   }
 
-  public DoSomethingResponse addErrorsItem(Message2 errorsItem) {
+  public DoSomethingResponse addErrorsItem(Message errorsItem) {
     if (this.errors == null) {
       this.errors = new ArrayList<>();
     }
@@ -56,20 +56,20 @@ public class DoSomethingResponse {
    * @return errors
   **/
   @Schema(description = "")
-  public List<Message2> getErrors() {
+  public List<Message> getErrors() {
     return errors;
   }
 
-  public void setErrors(List<Message2> errors) {
+  public void setErrors(List<Message> errors) {
     this.errors = errors;
   }
 
-  public DoSomethingResponse warnings(List<Message2> warnings) {
+  public DoSomethingResponse warnings(List<Message> warnings) {
     this.warnings = warnings;
     return this;
   }
 
-  public DoSomethingResponse addWarningsItem(Message2 warningsItem) {
+  public DoSomethingResponse addWarningsItem(Message warningsItem) {
     if (this.warnings == null) {
       this.warnings = new ArrayList<>();
     }
@@ -82,11 +82,11 @@ public class DoSomethingResponse {
    * @return warnings
   **/
   @Schema(description = "")
-  public List<Message2> getWarnings() {
+  public List<Message> getWarnings() {
     return warnings;
   }
 
-  public void setWarnings(List<Message2> warnings) {
+  public void setWarnings(List<Message> warnings) {
     this.warnings = warnings;
   }
 

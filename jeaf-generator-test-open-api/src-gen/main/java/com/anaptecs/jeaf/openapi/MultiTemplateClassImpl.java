@@ -14,7 +14,7 @@ package com.anaptecs.jeaf.openapi;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.anaptecs.jeaf.openapi.Message2;
+import com.anaptecs.jeaf.openapi.Message;
 import com.anaptecs.jeaf.openapi.TemplateEnumTest;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -28,7 +28,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 public class MultiTemplateClassImpl {
   @JsonProperty("object")
-  private Message2 object = null;
+  private Message object = null;
 
   @JsonProperty("previousState")
   private TemplateEnumTest previousState = null;
@@ -36,7 +36,7 @@ public class MultiTemplateClassImpl {
   @JsonProperty("newState")
   private TemplateEnumTest newState = null;
 
-  public MultiTemplateClassImpl object(Message2 object) {
+  public MultiTemplateClassImpl object(Message object) {
     this.object = object;
     return this;
   }
@@ -46,11 +46,11 @@ public class MultiTemplateClassImpl {
    * @return object
   **/
   @Schema(required = true, description = "")
-  public Message2 getObject() {
+  public Message getObject() {
     return object;
   }
 
-  public void setObject(Message2 object) {
+  public void setObject(Message object) {
     this.object = object;
   }
 
