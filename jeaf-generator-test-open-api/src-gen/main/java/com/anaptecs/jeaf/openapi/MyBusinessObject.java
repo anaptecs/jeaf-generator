@@ -14,10 +14,6 @@ package com.anaptecs.jeaf.openapi;
 
 import java.util.Objects;
 import java.util.Arrays;
-import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonValue;
-import io.swagger.v3.oas.annotations.media.Schema;
 /**
  * MyBusinessObject
  */
@@ -25,27 +21,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 
 public class MyBusinessObject {
-  @JsonProperty("myBusinessAttribute")
-  private Integer myBusinessAttribute = null;
-
-  public MyBusinessObject myBusinessAttribute(Integer myBusinessAttribute) {
-    this.myBusinessAttribute = myBusinessAttribute;
-    return this;
-  }
-
-   /**
-   * Get myBusinessAttribute
-   * @return myBusinessAttribute
-  **/
-  @Schema(required = true, description = "")
-  public Integer getMyBusinessAttribute() {
-    return myBusinessAttribute;
-  }
-
-  public void setMyBusinessAttribute(Integer myBusinessAttribute) {
-    this.myBusinessAttribute = myBusinessAttribute;
-  }
-
 
   @Override
   public boolean equals(java.lang.Object o) {
@@ -55,13 +30,12 @@ public class MyBusinessObject {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    MyBusinessObject myBusinessObject = (MyBusinessObject) o;
-    return Objects.equals(this.myBusinessAttribute, myBusinessObject.myBusinessAttribute);
+    return true;
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(myBusinessAttribute);
+    return Objects.hash();
   }
 
 
@@ -70,7 +44,6 @@ public class MyBusinessObject {
     StringBuilder sb = new StringBuilder();
     sb.append("class MyBusinessObject {\n");
     
-    sb.append("    myBusinessAttribute: ").append(toIndentedString(myBusinessAttribute)).append("\n");
     sb.append("}");
     return sb.toString();
   }

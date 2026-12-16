@@ -1017,13 +1017,6 @@ components:
     MyBusinessObject:
       type: object
       additionalProperties: false
-      required:
-        - myBusinessAttribute
-      properties:
-        myBusinessAttribute:
-          type: integer
-          format: int32
-          nullable: false
 
     # com.anaptecs.jeaf.junit.openapi.base.MyFirstResponse
     MyFirstResponse:

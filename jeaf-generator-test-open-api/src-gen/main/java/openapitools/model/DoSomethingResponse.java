@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import openapitools.model.Message;
-import openapitools.model.MyBusinessObject;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import openapitools.JSON;
 
@@ -50,7 +49,7 @@ public class DoSomethingResponse {
 
   public static final String JSON_PROPERTY_VALUE = "value";
   @javax.annotation.Nonnull
-  private MyBusinessObject value;
+  private Object value;
 
   public DoSomethingResponse() { 
   }
@@ -121,7 +120,7 @@ public class DoSomethingResponse {
   }
 
 
-  public DoSomethingResponse value(@javax.annotation.Nonnull MyBusinessObject value) {
+  public DoSomethingResponse value(@javax.annotation.Nonnull Object value) {
     this.value = value;
     return this;
   }
@@ -134,14 +133,14 @@ public class DoSomethingResponse {
   @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
-  public MyBusinessObject getValue() {
+  public Object getValue() {
     return value;
   }
 
 
   @JsonProperty(value = JSON_PROPERTY_VALUE, required = true)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setValue(@javax.annotation.Nonnull MyBusinessObject value) {
+  public void setValue(@javax.annotation.Nonnull Object value) {
     this.value = value;
   }
 

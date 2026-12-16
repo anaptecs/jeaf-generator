@@ -87,6 +87,9 @@ context Class if this.getNearestPackage().runChecks() && ignore() == false && te
 context Class if this.getNearestPackage().runChecks() && ignore() == false && templateBinding.size == 1 ERROR this.getErrorMessage("9178", {this.getNearestPackage().qualifiedName() + "." + this.name}): templateBinding.parameterSubstitution.size > 0;
 context Class if this.getNearestPackage().runChecks() && ignore() == false && allowTypeWildcardsForGenerics() == false && templateBinding.size == 1 ERROR this.getErrorMessage("9178", {this.getNearestPackage().qualifiedName() + "." + this.name}): templateBinding.parameterSubstitution.select(e|e.actual == null).size == 0;
 
+// «JEAFEnumeration» and «OpenAPIEnumeration» need literals, in the model or dynamic ones.
+context Enumeration if this.isGeneratedEnumeration() && this.getNearestPackage().runChecks() && ignore() == false && this.isNonMandatoryCheckActive("9229") ERROR this.getErrorMessage("9229", {this.qualifiedName()}): this.hasLiterals();
+
 // «Alias» is only evaluated for some kinds of elements.
 context Alias if this.getNearestPackage().runChecks() && ignore() == false && this.isNonMandatoryCheckActive("9228") ERROR this.getErrorMessage("9228", {this.getMetaclassName()}): this.isSupportedAliasElement();
 

@@ -203,6 +203,14 @@
 						<package>com.anaptecs.jeaf.junit.validationgroups</package>
 					</packages>
 
+					<!-- Enumerations without literals are part of the test model on purpose (9229). -->
+					<nonMandatoryCheckExclusions>
+						<nonMandatoryCheckExclusion>
+							<modelElementName>com.anaptecs.spring.service.MyEnum</modelElementName>
+							<excludedChecks>9229</excludedChecks>
+						</nonMandatoryCheckExclusion>
+					</nonMandatoryCheckExclusions>
+
 					<!-- Define what should be generated. By default nothing is generated. -->
 					<targetRuntime>SPRING</targetRuntime>
 					<restLibrary>SPRING_WEB_MVC</restLibrary>

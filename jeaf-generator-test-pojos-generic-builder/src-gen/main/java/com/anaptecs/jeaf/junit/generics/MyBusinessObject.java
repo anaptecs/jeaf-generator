@@ -11,8 +11,6 @@ import javax.validation.ConstraintViolationException;
 import com.anaptecs.jeaf.tools.api.validation.ValidationTools;
 import com.anaptecs.jeaf.xfun.api.checks.Check;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.fasterxml.jackson.annotation.JsonSetter;
-import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder;
 
@@ -21,13 +19,6 @@ import com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder;
 @JsonDeserialize(builder = MyBusinessObject.Builder.class)
 public class MyBusinessObject {
   /**
-   * Constant for the name of attribute "myBusinessAttribute".
-   */
-  public static final String MYBUSINESSATTRIBUTE = "myBusinessAttribute";
-
-  private final int myBusinessAttribute;
-
-  /**
    * Initialize object using the passed builder.
    *
    * @param pBuilder Builder that should be used to initialize this object. The parameter must not be null.
@@ -35,8 +26,6 @@ public class MyBusinessObject {
   protected MyBusinessObject( Builder pBuilder ) {
     // Ensure that builder is not null.
     Check.checkInvalidParameterNull(pBuilder, "pBuilder");
-    // Read attribute values from builder.
-    myBusinessAttribute = pBuilder.myBusinessAttribute;
   }
 
   /**
@@ -52,13 +41,10 @@ public class MyBusinessObject {
    * Convenience method to create new instance of class MyBusinessObject.
    *
    *
-   * @param pMyBusinessAttribute Value to which {@link #myBusinessAttribute} should be set.
-   *
    * @return {@link MyBusinessObject}
    */
-  public static MyBusinessObject of( int pMyBusinessAttribute ) {
+  public static MyBusinessObject of( ) {
     var lBuilder = MyBusinessObject.builder();
-    lBuilder.setMyBusinessAttribute(pMyBusinessAttribute);
     return lBuilder.build();
   }
 
@@ -68,8 +54,6 @@ public class MyBusinessObject {
   @JsonPOJOBuilder(withPrefix = "set")
   @JsonIgnoreProperties(ignoreUnknown = true)
   public static class Builder {
-    private int myBusinessAttribute;
-
     /**
      * Use {@link MyBusinessObject#builder()} instead of private constructor to create new builder.
      */
@@ -80,23 +64,6 @@ public class MyBusinessObject {
      * Use {@link MyBusinessObject#builder(MyBusinessObject)} instead of private constructor to create new builder.
      */
     protected Builder( MyBusinessObject pObject ) {
-      if (pObject != null) {
-        // Read attribute values from passed object.
-        this.setMyBusinessAttribute(pObject.myBusinessAttribute);
-      }
-    }
-
-    /**
-     * Method sets attribute {@link #myBusinessAttribute}.<br/>
-     *
-     * @param pMyBusinessAttribute Value to which {@link #myBusinessAttribute} should be set.
-     * @return {@link Builder} Instance of this builder to support chaining setters. Method never returns null.
-     */
-    @JsonSetter(nulls = Nulls.SKIP)
-    public Builder setMyBusinessAttribute( int pMyBusinessAttribute ) {
-      // Assign value to attribute
-      myBusinessAttribute = pMyBusinessAttribute;
-      return this;
     }
 
     /**
@@ -123,21 +90,9 @@ public class MyBusinessObject {
     }
   }
 
-  /**
-   * Method returns attribute {@link #myBusinessAttribute}.<br/>
-   *
-   * @return int Value to which {@link #myBusinessAttribute} is set.
-   */
-  public int getMyBusinessAttribute( ) {
-    return myBusinessAttribute;
-  }
-
   @Override
   public int hashCode( ) {
-    final int lPrime = 31;
-    int lResult = 1;
-    lResult = lPrime * lResult + myBusinessAttribute;
-    return lResult;
+    return 1;
   }
 
   @Override
@@ -153,8 +108,7 @@ public class MyBusinessObject {
       lEquals = false;
     }
     else {
-      MyBusinessObject lOther = (MyBusinessObject) pObject;
-      lEquals = myBusinessAttribute == lOther.myBusinessAttribute;
+      lEquals = true;
     }
     return lEquals;
   }
@@ -169,10 +123,6 @@ public class MyBusinessObject {
     StringBuilder lBuilder = new StringBuilder();
     lBuilder.append(pIndent);
     lBuilder.append(this.getClass().getName());
-    lBuilder.append(System.lineSeparator());
-    lBuilder.append(pIndent);
-    lBuilder.append("myBusinessAttribute: ");
-    lBuilder.append(myBusinessAttribute);
     lBuilder.append(System.lineSeparator());
     return lBuilder;
   }

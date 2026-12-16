@@ -79,7 +79,6 @@ Just a generic type.
 
 | Name |  Legacy Name | Description |
 |------| ----------------------|-------------|
-| **`myBusinessAttribute`** : `int`   `[1..1]`<br> |  |  |
 
 <br>
 
